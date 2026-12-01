@@ -16,12 +16,12 @@ class IpOrCidr implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
-        if (! is_string($value) || ! $this->isValid($value)) {
+        if (! is_string($value) || ! self::isValid($value)) {
             $fail(__('The :attribute must be an IP address or CIDR range (e.g. 192.0.2.10 or 192.0.2.0/24).'));
         }
     }
 
-    private function isValid(string $value): bool
+    public static function isValid(string $value): bool
     {
         [$address, $prefix] = array_pad(explode('/', $value, 2), 2, null);
 

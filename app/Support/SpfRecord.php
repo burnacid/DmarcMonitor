@@ -2,6 +2,8 @@
 
 namespace App\Support;
 
+use App\Rules\IpOrCidr;
+
 /**
  * Parses and builds SPF TXT records (RFC 7208), for editing a domain's
  * record term by term in the SPF editor.
@@ -14,22 +16,14 @@ class SpfRecord
     /** Mechanisms and modifiers that cost a DNS lookup (RFC 7208 §4.6.4). */
     public const array LOOKUP_TERMS = ['include', 'a', 'mx', 'ptr', 'exists', 'redirect'];
 
-    /** The mechanisms the editor's "add" row offers. */
-    public const array ADDABLE_MECHANISMS = ['include', 'ip4', 'ip6', 'a', 'mx'];
+    /** The mechanisms the editor's "add" row and the SPF presets offer. */
+    public const array ADDABLE_MECHANISMS = ['include', 'ip4', 'ip6', 'a', 'mx', 'exists'];
 
-    /**
-     * Common sending services and the include each one documents.
-     *
-     * @var array<string, array{label: string, include: string}>
-     */
-    public const array PROVIDER_PRESETS = [
-        'microsoft365' => ['label' => 'Microsoft 365', 'include' => 'spf.protection.outlook.com'],
-        'google' => ['label' => 'Google Workspace', 'include' => '_spf.google.com'],
-        'mailchimp' => ['label' => 'Mailchimp', 'include' => 'servers.mcsv.net'],
-        'sendgrid' => ['label' => 'SendGrid', 'include' => 'sendgrid.net'],
-        'amazonses' => ['label' => 'Amazon SES', 'include' => 'amazonses.com'],
-        'mailgun' => ['label' => 'Mailgun', 'include' => 'mailgun.org'],
-    ];
+    /** A host name such as "_spf.example.com". */
+    private const string HOSTNAME_PATTERN = '/^(?=.{1,253}$)(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/';
+
+    /** A macro such as "%{i}", "%{ir}" or "%{d2}", or an escape ("%%", "%_", "%-") (RFC 7208 §7.1). */
+    private const string MACRO_PATTERN = '/%\{[slodiphcrtv]\d*r?[.\-+,\/_=]*\}|%[%_-]/i';
 
     public static function isSpfRecord(string $txt): bool
     {
@@ -91,6 +85,41 @@ class SpfRecord
         }
 
         return implode(' ', array_filter(['v=spf1', ...$mechanisms, $all, ...array_values($modifiers)]));
+    }
+
+    /**
+     * Why the value can't follow the mechanism (e.g. "ip4" with an IPv6
+     * address), or null when it can. include and exists need a domain,
+     * which for exists usually holds macros ("%{i}._spf.example.com");
+     * a and mx take an optional one.
+     */
+    public static function mechanismValueError(string $mechanism, string $value): ?string
+    {
+        $isHostname = fn (string $host): bool => (bool) preg_match(self::HOSTNAME_PATTERN, strtolower($host));
+
+        return match (true) {
+            ! in_array($mechanism, self::ADDABLE_MECHANISMS, true) => __('Use one of: :mechanisms.', ['mechanisms' => implode(', ', self::ADDABLE_MECHANISMS)]),
+            in_array($mechanism, ['ip4', 'ip6'], true) && ! IpOrCidr::isValid($value) => __('The :attribute must be an IP address or CIDR range (e.g. 192.0.2.10 or 192.0.2.0/24).', ['attribute' => $mechanism]),
+            $mechanism === 'ip4' && str_contains($value, ':') => __('Use ip6 for an IPv6 address.'),
+            $mechanism === 'ip6' && ! str_contains($value, ':') => __('Use ip4 for an IPv4 address.'),
+            in_array($mechanism, ['include', 'exists'], true) && $value === '' => __(':mechanism needs a domain.', ['mechanism' => $mechanism]),
+            $mechanism === 'exists' && ! $isHostname(preg_replace(self::MACRO_PATTERN, 'xx', $value)) => __('Enter a domain, with macros if needed (e.g. %{i}._spf.example.com).'),
+            in_array($mechanism, ['include', 'a', 'mx'], true) && $value !== '' && ! $isHostname($value) => __('Enter a valid domain (e.g. _spf.example.com).'),
+            default => null,
+        };
+    }
+
+    /**
+     * The term for a mechanism and its value, lowercased except in an
+     * exists domain, where a macro letter's case matters (RFC 7208 §7.3).
+     *
+     * @return array{qualifier: string, name: string, argument: string}
+     */
+    public static function mechanismTerm(string $mechanism, string $value, string $qualifier = '+'): array
+    {
+        $value = trim($mechanism === 'exists' ? $value : strtolower($value));
+
+        return ['qualifier' => $qualifier, 'name' => strtolower($mechanism), 'argument' => $value === '' ? '' : ':'.$value];
     }
 
     /**

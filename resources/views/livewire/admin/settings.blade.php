@@ -15,6 +15,7 @@ new #[Layout('layouts.app')] class extends Component
         'dashboard' => 'admin.dashboard-settings',
         'public-dashboard' => 'admin.public-dashboard',
         'report-branding' => 'admin.report-branding',
+        'spf-presets' => 'admin.spf-presets',
     ];
 
     #[Url]
@@ -39,6 +40,7 @@ new #[Layout('layouts.app')] class extends Component
                 'dashboard' => __('Dashboard'),
                 'public-dashboard' => __('Public Dashboard'),
                 'report-branding' => __('Report Branding'),
+                'spf-presets' => __('SPF Presets'),
             ],
             'component' => self::TABS[$this->tab],
         ];

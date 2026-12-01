@@ -4,6 +4,7 @@ use App\Livewire\Concerns\WithSorting;
 use App\Models\AggregateReportRecord;
 use App\Models\Domain;
 use App\Models\Organisation;
+use App\Models\SpfPreset;
 use App\Services\Analytics\DomainHealthService;
 use App\Rules\IpOrCidr;
 use App\Services\Dns\DomainAuthenticationChecker;
@@ -536,38 +537,40 @@ new #[Layout('layouts.app')] class extends Component
 
     public function addSpfTerm(): void
     {
-        $this->spfAddValue = trim(strtolower($this->spfAddValue));
-        $hostname = 'regex:/^(?=.{1,253}$)(?:[a-z0-9_](?:[a-z0-9_-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$/';
+        $this->spfAddValue = trim($this->spfAddValue);
 
         $this->validate([
             'spfAddMechanism' => ['required', 'in:'.implode(',', SpfRecord::ADDABLE_MECHANISMS)],
-            'spfAddValue' => match ($this->spfAddMechanism) {
-                'ip4' => ['required', new IpOrCidr, fn (string $attribute, mixed $value, \Closure $fail) => str_contains((string) $value, ':') ? $fail(__('Use ip6 for an IPv6 address.')) : null],
-                'ip6' => ['required', new IpOrCidr, fn (string $attribute, mixed $value, \Closure $fail) => str_contains((string) $value, ':') ? null : $fail(__('Use ip4 for an IPv4 address.'))],
-                'include' => ['required', $hostname],
-                default => ['nullable', $hostname],
-            },
+            'spfAddValue' => ['required_if:spfAddMechanism,include,ip4,ip6,exists', fn (string $attribute, mixed $value, \Closure $fail) => ($error = SpfRecord::mechanismValueError($this->spfAddMechanism, (string) $value)) !== null ? $fail($error) : null],
         ], attributes: ['spfAddValue' => __('value')]);
 
         $this->spfDraft = SpfRecord::build([
             ...SpfRecord::parse($this->spfDraft),
-            ['qualifier' => '+', 'name' => $this->spfAddMechanism, 'argument' => $this->spfAddValue === '' ? '' : ':'.$this->spfAddValue],
+            SpfRecord::mechanismTerm($this->spfAddMechanism, $this->spfAddValue),
         ]);
         $this->spfAddValue = '';
     }
 
-    public function addSpfPreset(string $key): void
+    public function addSpfPreset(int $id): void
     {
-        $preset = SpfRecord::PROVIDER_PRESETS[$key] ?? null;
+        $preset = SpfPreset::find($id);
 
         if ($preset === null) {
             return;
         }
 
-        $this->spfDraft = SpfRecord::build([
-            ...SpfRecord::parse($this->spfDraft),
-            ['qualifier' => '+', 'name' => 'include', 'argument' => ':'.$preset['include']],
-        ]);
+        $this->spfDraft = SpfRecord::build([...SpfRecord::parse($this->spfDraft), ...$preset->terms()]);
+    }
+
+    /**
+     * The presets offered as "Add a service" buttons, loaded only while
+     * the SPF editor is open.
+     *
+     * @return \Illuminate\Database\Eloquent\Collection<int, SpfPreset>
+     */
+    public function spfPresets(): \Illuminate\Database\Eloquent\Collection
+    {
+        return SpfPreset::orderBy('label')->get();
     }
 
     public function removeSpfTerm(int $index): void
@@ -1288,6 +1291,7 @@ new #[Layout('layouts.app')] class extends Component
                         'ip4' => '192.0.2.0/24',
                         'ip6' => '2001:db8::/32',
                         'include' => '_spf.example.com',
+                        'exists' => '%{i}._spf.example.com',
                         default => __('Optional: another domain'),
                     };
                 @endphp
@@ -1334,12 +1338,20 @@ new #[Layout('layouts.app')] class extends Component
                     <x-secondary-button type="button" wire:click="addSpfTerm" class="justify-center">{{ __('Add') }}</x-secondary-button>
                 </div>
 
-                <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
-                    <span class="text-gray-500 dark:text-gray-400">{{ __('Add a service:') }}</span>
-                    @foreach (\App\Support\SpfRecord::PROVIDER_PRESETS as $presetKey => $preset)
-                        <button type="button" wire:click="addSpfPreset('{{ $presetKey }}')" class="rounded-full border border-gray-300 dark:border-gray-600 px-2 py-0.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ $preset['label'] }}</button>
-                    @endforeach
-                </div>
+                @php
+                    $spfPresets = $this->spfPresets();
+                @endphp
+                @if ($spfPresets->isNotEmpty() || auth()->user()->isAdmin())
+                    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                        <span class="text-gray-500 dark:text-gray-400">{{ __('Add a service:') }}</span>
+                        @foreach ($spfPresets as $preset)
+                            <button type="button" wire:key="spf-preset-{{ $preset->id }}" wire:click="addSpfPreset({{ $preset->id }})" title="{{ $preset->mechanisms }}" class="rounded-full border border-gray-300 dark:border-gray-600 px-2 py-0.5 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700">{{ $preset->label }}</button>
+                        @endforeach
+                        @if (auth()->user()->isAdmin())
+                            <a href="{{ route('admin.settings', ['tab' => 'spf-presets']) }}" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300">{{ __('Manage presets') }}</a>
+                        @endif
+                    </div>
+                @endif
 
                 <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
                     <span class="text-gray-500 dark:text-gray-400">{{ __('Other senders:') }}</span>
