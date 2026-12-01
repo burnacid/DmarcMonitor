@@ -12,6 +12,7 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 
 ### Changed
 
+- **Less cluttered Domains table**, so it fits without scrolling sideways. Recheck, Edit and Delete are now icon buttons, with a new pause/play button to deactivate or activate a domain. The Status column is gone: only inactive domains show an "Inactive" badge next to their name (click it to activate). The Organisation column only shows when domains from more than one organisation are listed; when you filter on one organisation it's hidden. Long organisation names, readiness hints and DKIM selectors now wrap or are shortened, and cells have less padding.
 - The SPF editor's flatten suggestions ("Flatten include:…" and "Replace … with its addresses") are now collapsed under a "N flatten suggestions" toggle, so the other suggestions are easier to find. Click it to show them.
 
 ## [1.9.0]

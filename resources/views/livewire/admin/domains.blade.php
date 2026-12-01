@@ -134,7 +134,7 @@ new #[Layout('layouts.app')] class extends Component
      */
     protected function sortableColumns(): array
     {
-        return ['fqdn' => 'asc', 'organisation' => 'asc', 'status' => 'desc', 'dmarc' => 'asc', 'spf' => 'asc', 'dkim' => 'asc'];
+        return ['fqdn' => 'asc', 'organisation' => 'asc', 'dmarc' => 'asc', 'spf' => 'asc', 'dkim' => 'asc'];
     }
 
     /**
@@ -155,7 +155,6 @@ new #[Layout('layouts.app')] class extends Component
 
         match ($column) {
             'organisation' => $query->orderBy(DB::table('organisations')->select('name')->whereColumn('organisations.id', 'domains.organisation_id'), $direction),
-            'status' => $query->orderBy('is_active', $direction),
             'dmarc', 'spf', 'dkim' => $query->orderByRaw(
                 "CASE {$column}_status WHEN 'valid' THEN 0 WHEN 'weak' THEN 1 WHEN 'unknown' THEN 1 WHEN 'broken_split' THEN 2 WHEN 'too_many_lookups' THEN 2 WHEN 'missing' THEN 3 ELSE 4 END {$direction}"
             ),
@@ -662,12 +661,14 @@ new #[Layout('layouts.app')] class extends Component
 
         $this->applySort($query);
         $domains = $query->orderBy('fqdn')->paginate(15);
+        $organisations = Organisation::visibleTo($user)->orderBy('name')->get();
 
         return [
             'domains' => $domains,
             'health' => $attentionHealth?->only($domains->getCollection()->pluck('id')->all())
                 ?? $healthService->forDomains($domains->getCollection()),
-            'organisations' => Organisation::visibleTo($user)->orderBy('name')->get(),
+            'organisations' => $organisations,
+            'showOrganisation' => $this->organisationFilter === '' && $organisations->count() > 1,
             'organisationScoped' => $user->hasOrganisationScope(),
         ];
     }
@@ -797,21 +798,22 @@ new #[Layout('layouts.app')] class extends Component
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
-                            <x-sortable-th column="fqdn" :sort="$this->currentSort">{{ __('Domain') }}</x-sortable-th>
-                            <x-sortable-th column="organisation" :sort="$this->currentSort">{{ __('Organisation') }}</x-sortable-th>
-                            <x-sortable-th column="status" :sort="$this->currentSort">{{ __('Status') }}</x-sortable-th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ __('Policy') }}</th>
-                            <x-sortable-th column="dmarc" :sort="$this->currentSort">{{ __('DMARC') }}</x-sortable-th>
-                            <x-sortable-th column="spf" :sort="$this->currentSort">{{ __('SPF') }}</x-sortable-th>
-                            <x-sortable-th column="dkim" :sort="$this->currentSort">{{ __('DKIM') }}</x-sortable-th>
-                            <th class="px-6 py-3"></th>
+                            <x-sortable-th compact column="fqdn" :sort="$this->currentSort">{{ __('Domain') }}</x-sortable-th>
+                            @if ($showOrganisation)
+                                <x-sortable-th compact column="organisation" :sort="$this->currentSort">{{ __('Organisation') }}</x-sortable-th>
+                            @endif
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider">{{ __('Policy') }}</th>
+                            <x-sortable-th compact column="dmarc" :sort="$this->currentSort">{{ __('DMARC') }}</x-sortable-th>
+                            <x-sortable-th compact column="spf" :sort="$this->currentSort">{{ __('SPF') }}</x-sortable-th>
+                            <x-sortable-th compact column="dkim" :sort="$this->currentSort">{{ __('DKIM') }}</x-sortable-th>
+                            <th class="px-4 py-3"></th>
                         </tr>
                     </thead>
                     <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700 max-md:block max-md:divide-y-0 max-md:space-y-3 max-md:p-3">
                         @forelse ($domains as $domain)
                             @php $domainHealth = $health->get($domain->id); @endphp
                             <tr wire:key="domain-{{ $domain->id }}" class="max-md:block max-md:rounded-lg max-md:border max-md:border-gray-200 dark:max-md:border-gray-700 max-md:p-3 max-md:space-y-2">
-                                <td data-label="{{ __('Domain') }}" class="px-6 py-4 whitespace-nowrap font-medium text-gray-900 dark:text-gray-100 max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400 max-md:before:font-normal">
+                                <td data-label="{{ __('Domain') }}" class="px-4 py-3 whitespace-nowrap font-medium text-gray-900 dark:text-gray-100 max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400 max-md:before:font-normal">
                                     <button type="button" wire:click="toggleExpand({{ $domain->id }})" class="inline-flex items-center gap-2 hover:text-indigo-600 dark:hover:text-indigo-400">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4 shrink-0 text-gray-400 dark:text-gray-500 transition-transform {{ $expandedId === $domain->id ? 'rotate-90' : '' }}">
                                             <path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd" />
@@ -819,36 +821,36 @@ new #[Layout('layouts.app')] class extends Component
                                         <span>{{ $domain->fqdn }}</span>
                                         <x-mail-provider-icon :provider="$domain->mail_provider" />
                                     </button>
-                                    @if ($domainHealth && ($domainHealth['issues'] !== [] || $domainHealth['remarks'] !== []))
+                                    @if (! $domain->is_active || ($domainHealth && ($domainHealth['issues'] !== [] || $domainHealth['remarks'] !== [])) || (! $showOrganisation && ! $domain->organisation_id))
                                         <div class="mt-1 flex flex-wrap gap-1 md:pl-6 max-md:justify-end">
+                                            @unless ($domain->is_active)
+                                                <button type="button" wire:click="toggleActive({{ $domain->id }})" title="{{ __('Click to activate') }}" class="inline-flex items-center rounded-full bg-gray-200 dark:bg-gray-600 px-1.5 py-0.5 text-[10px] font-medium text-gray-700 dark:text-gray-200 hover:ring-2 hover:ring-indigo-300 dark:hover:ring-indigo-600">{{ __('Inactive') }}</button>
+                                            @endunless
+                                            @if (! $showOrganisation && ! $domain->organisation_id)
+                                                <span class="inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900 px-1.5 py-0.5 text-[10px] font-medium text-amber-800 dark:text-amber-200">{{ __('Unassigned') }}</span>
+                                            @endif
+                                            @if ($domainHealth)
                                             @foreach ($domainHealth['issues'] as $issue)
                                                 <span class="inline-flex items-center rounded-full bg-red-50 dark:bg-red-900/40 px-1.5 py-0.5 text-[10px] font-medium text-red-700 dark:text-red-300">{{ \App\Services\Analytics\DomainHealthService::issueLabel($issue) }}</span>
                                             @endforeach
                                             @foreach ($domainHealth['remarks'] as $remark)
                                                 <span title="{{ \App\Services\Analytics\DomainHealthService::remarkDescription($remark) }}" class="inline-flex items-center rounded-full bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 text-[10px] font-medium text-gray-600 dark:text-gray-300">{{ \App\Services\Analytics\DomainHealthService::remarkLabel($remark) }}</span>
                                             @endforeach
+                                            @endif
                                         </div>
                                     @endif
                                 </td>
-                                <td data-label="{{ __('Organisation') }}" class="px-6 py-4 whitespace-nowrap text-gray-500 dark:text-gray-400 max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
-                                    {{ $domain->organisation?->name ?? '—' }}
-                                    @unless ($domain->organisation_id)
-                                        <span class="ml-2 inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200">{{ __('Unassigned') }}</span>
-                                    @endunless
-                                </td>
-                                <td data-label="{{ __('Status') }}" class="px-6 py-4 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
-                                    <button
-                                        type="button"
-                                        wire:click="toggleActive({{ $domain->id }})"
-                                        title="{{ $domain->is_active ? __('Click to deactivate') : __('Click to activate') }}"
-                                        @class([
-                                            'inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium hover:ring-2 hover:ring-indigo-300 dark:hover:ring-indigo-600',
-                                            'bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200' => $domain->is_active,
-                                            'bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300' => ! $domain->is_active,
-                                        ])
-                                    >{{ $domain->is_active ? __('Active') : __('Inactive') }}</button>
-                                </td>
-                                <td data-label="{{ __('Policy') }}" class="px-6 py-4 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                @if ($showOrganisation)
+                                    <td data-label="{{ __('Organisation') }}" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 md:max-w-[14rem] max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                        <span>
+                                            {{ $domain->organisation?->name ?? '—' }}
+                                            @unless ($domain->organisation_id)
+                                                <span class="ml-2 inline-flex items-center rounded-full bg-amber-100 dark:bg-amber-900 px-2 py-0.5 text-xs font-medium text-amber-800 dark:text-amber-200">{{ __('Unassigned') }}</span>
+                                            @endunless
+                                        </span>
+                                    </td>
+                                @endif
+                                <td data-label="{{ __('Policy') }}" class="px-4 py-3 md:min-w-[11rem] md:max-w-[15rem] max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                     <span class="max-md:text-right">
                                         <x-policy-badge :policy="$domainHealth['policy'] ?? null" />
                                         @if ($domainHealth)
@@ -860,7 +862,7 @@ new #[Layout('layouts.app')] class extends Component
                                         @endif
                                     </span>
                                 </td>
-                                <td data-label="{{ __('DMARC') }}" class="px-6 py-4 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                <td data-label="{{ __('DMARC') }}" class="px-4 py-3 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                     <span class="max-md:text-right">
                                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $this->authStatusBadgeClass($domain->dmarc_status) }}">{{ $this->authStatusLabel($domain->dmarc_status) }}</span>
                                         @if ($domain->dmarc_status === 'weak')
@@ -868,7 +870,7 @@ new #[Layout('layouts.app')] class extends Component
                                         @endif
                                     </span>
                                 </td>
-                                <td data-label="{{ __('SPF') }}" class="px-6 py-4 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                <td data-label="{{ __('SPF') }}" class="px-4 py-3 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                     <span class="max-md:text-right">
                                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $this->authStatusBadgeClass($domain->spf_status) }}">{{ $this->authStatusLabel($domain->spf_status) }}</span>
                                         @if ($domain->spf_lookup_count !== null)
@@ -876,12 +878,12 @@ new #[Layout('layouts.app')] class extends Component
                                         @endif
                                     </span>
                                 </td>
-                                <td data-label="{{ __('DKIM') }}" class="px-6 py-4 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                <td data-label="{{ __('DKIM') }}" class="px-4 py-3 whitespace-nowrap max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                     <span class="max-md:text-right">
                                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $this->authStatusBadgeClass($domain->dkim_status) }}">{{ $this->authStatusLabel($domain->dkim_status) }}</span>
                                         @if ($domain->dkim_status === 'valid')
                                             @php $configuredSelectorNames = collect($domain->configuredDkimSelectors())->pluck('selector'); @endphp
-                                            <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 font-mono" title="{{ $configuredSelectorNames->implode(', ') }}">
+                                            <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 font-mono md:max-w-[10rem] md:truncate" title="{{ $configuredSelectorNames->implode(', ') }}">
                                                 {{ $configuredSelectorNames->first() }}@if ($configuredSelectorNames->count() > 1) <span class="font-sans">{{ __('+:count more', ['count' => $configuredSelectorNames->count() - 1]) }}</span>@endif
                                             </div>
                                         @elseif ($domain->dkim_status === 'unknown')
@@ -889,24 +891,43 @@ new #[Layout('layouts.app')] class extends Component
                                         @endif
                                     </span>
                                 </td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm space-x-3 max-md:px-0 max-md:py-0 max-md:pt-1 max-md:space-x-0 max-md:flex max-md:flex-wrap max-md:gap-3">
-                                    <button
-                                        wire:click="checkDns({{ $domain->id }})"
-                                        wire:loading.attr="disabled"
-                                        wire:target="checkDns({{ $domain->id }})"
-                                        title="{{ $domain->dns_checked_at ? __('Last checked :time', ['time' => $domain->dns_checked_at->diffForHumans()]) : __('Never checked') }}"
-                                        class="text-emerald-600 dark:text-emerald-400 hover:text-emerald-900 dark:hover:text-emerald-300"
-                                    >
-                                        <span wire:loading.remove wire:target="checkDns({{ $domain->id }})">{{ __('Recheck') }}</span>
-                                        <span wire:loading wire:target="checkDns({{ $domain->id }})">{{ __('Checking…') }}</span>
-                                    </button>
-                                    <button wire:click="edit({{ $domain->id }})" class="text-indigo-600 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-indigo-300">{{ __('Edit') }}</button>
-                                    <button wire:click="delete({{ $domain->id }})" wire:confirm="{{ __('Move this domain to the trash? Its reports will be hidden until it is restored.') }}" class="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300">{{ __('Delete') }}</button>
+                                <td class="px-4 py-3 whitespace-nowrap text-right max-md:px-0 max-md:py-0 max-md:pt-1">
+                                    <div class="inline-flex items-center gap-1">
+                                        <button
+                                            type="button"
+                                            wire:click="checkDns({{ $domain->id }})"
+                                            wire:loading.attr="disabled"
+                                            wire:target="checkDns({{ $domain->id }})"
+                                            title="{{ __('Recheck DNS') }} · {{ $domain->dns_checked_at ? __('Last checked :time', ['time' => $domain->dns_checked_at->diffForHumans()]) : __('Never checked') }}"
+                                            class="inline-flex h-8 w-8 items-center justify-center rounded-md text-emerald-600 dark:text-emerald-400 hover:bg-gray-100 dark:hover:bg-gray-700"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4" wire:loading.class="animate-spin" wire:target="checkDns({{ $domain->id }})" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                                            </svg>
+                                            <span class="sr-only">{{ __('Recheck') }}</span>
+                                        </button>
+                                        <button type="button" wire:click="toggleActive({{ $domain->id }})" title="{{ $domain->is_active ? __('Deactivate') : __('Activate') }}" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                            @if ($domain->is_active)
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25v13.5m-7.5-13.5v13.5" /></svg>
+                                            @else
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.347a1.125 1.125 0 0 1 0 1.972l-11.54 6.347a1.125 1.125 0 0 1-1.667-.986V5.653Z" /></svg>
+                                            @endif
+                                            <span class="sr-only">{{ $domain->is_active ? __('Deactivate') : __('Activate') }}</span>
+                                        </button>
+                                        <button type="button" wire:click="edit({{ $domain->id }})" title="{{ __('Edit') }}" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-indigo-600 dark:text-indigo-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
+                                            <span class="sr-only">{{ __('Edit') }}</span>
+                                        </button>
+                                        <button type="button" wire:click="delete({{ $domain->id }})" wire:confirm="{{ __('Move this domain to the trash? Its reports will be hidden until it is restored.') }}" title="{{ __('Delete') }}" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-red-600 dark:text-red-400 hover:bg-gray-100 dark:hover:bg-gray-700">
+                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-4 w-4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
+                                            <span class="sr-only">{{ __('Delete') }}</span>
+                                        </button>
+                                    </div>
                                 </td>
                             </tr>
                             @if ($expandedId === $domain->id)
                                 <tr wire:key="domain-{{ $domain->id }}-details" class="max-md:block">
-                                    <td colspan="8" class="bg-gray-50 dark:bg-gray-900/50 px-6 py-4 max-md:block max-md:px-3 max-md:py-3 max-md:rounded-lg max-md:border max-md:border-gray-200 dark:max-md:border-gray-700 max-md:mt-2">
+                                    <td colspan="{{ $showOrganisation ? 7 : 6 }}" class="bg-gray-50 dark:bg-gray-900/50 px-6 py-4 max-md:block max-md:px-3 max-md:py-3 max-md:rounded-lg max-md:border max-md:border-gray-200 dark:max-md:border-gray-700 max-md:mt-2">
                                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                                             <div>
                                                 <h4 class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('DMARC') }}</h4>
@@ -1054,7 +1075,7 @@ new #[Layout('layouts.app')] class extends Component
                             @endif
                         @empty
                             <tr>
-                                <td colspan="8" class="px-6 py-8 text-center text-gray-400 dark:text-gray-500">{{ $search !== '' || $organisationFilter !== '' || $needsAttention || $hideInactive ? __('No domains match your filters.') : __('No domains yet.') }}</td>
+                                <td colspan="{{ $showOrganisation ? 7 : 6 }}" class="px-6 py-8 text-center text-gray-400 dark:text-gray-500">{{ $search !== '' || $organisationFilter !== '' || $needsAttention || $hideInactive ? __('No domains match your filters.') : __('No domains yet.') }}</td>
                             </tr>
                         @endforelse
                     </tbody>

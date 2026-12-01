@@ -1,4 +1,4 @@
-@props(['column', 'sort', 'align' => 'left'])
+@props(['column', 'sort', 'align' => 'left', 'compact' => false])
 
 @php
     $isSorted = $sort['column'] === $column;
@@ -7,7 +7,9 @@
 
 <th
     {{ $attributes->class([
-        'px-6 py-3 text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider',
+        'py-3 text-xs font-medium text-gray-500 dark:text-gray-300 uppercase tracking-wider',
+        'px-4' => $compact,
+        'px-6' => ! $compact,
         'text-right' => $align === 'right',
         'text-left' => $align !== 'right',
     ]) }}
