@@ -79,6 +79,25 @@ class DomainOnboardingTest extends TestCase
             ->assertSet('bulkOrganisationId', $org->id);
     }
 
+    public function test_the_expanded_domain_opens_the_dmarc_editor_on_its_current_policy(): void
+    {
+        config(['dmarc.rua_address' => 'dmarc@msp.test']);
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create([
+            'fqdn' => 'client.test',
+            'dmarc_record' => 'v=DMARC1; p=quarantine; pct=50; rua=mailto:dmarc@msp.test',
+        ]);
+
+        $component = Volt::actingAs($user)->test('admin.domains')
+            ->call('toggleExpand', $domain->id)
+            ->assertSeeHtml('wire:click="openGenerator('.$domain->id.')"')
+            ->call('openGenerator', $domain->id)
+            ->assertSet('genPolicy', 'quarantine')
+            ->assertSet('genPct', '50');
+
+        $this->assertSame('v=DMARC1; p=quarantine; pct=50; rua=mailto:dmarc@msp.test', $component->instance()->generatedRecord());
+    }
+
     public function test_generator_keeps_existing_report_addresses_and_adds_this_apps(): void
     {
         config(['dmarc.rua_address' => 'dmarc@msp.test']);

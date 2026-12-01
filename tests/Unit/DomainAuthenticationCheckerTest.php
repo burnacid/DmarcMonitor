@@ -155,6 +155,18 @@ class DomainAuthenticationCheckerTest extends TestCase
         $this->assertNull($result['dkim_selector']);
     }
 
+    public function test_dkim_checks_selectors_added_by_hand_that_no_report_has_shown(): void
+    {
+        $domain = Domain::factory()->create(['fqdn' => 'example.com', 'dkim_manual_selectors' => ['mailer', 'gone']]);
+
+        $result = $this->checker([
+            'mailer._domainkey.example.com' => ['v=DKIM1; k=rsa; p=MIGfMA0...'],
+        ])->check($domain);
+
+        $this->assertEquals('valid', $result['dkim_status']);
+        $this->assertEquals([['selector' => 'mailer', 'record' => 'v=DKIM1; k=rsa; p=MIGfMA0...']], $result['dkim_selectors']);
+    }
+
     public function test_dkim_is_valid_when_a_seen_selector_resolves(): void
     {
         $domain = Domain::factory()->create(['fqdn' => 'example.com']);

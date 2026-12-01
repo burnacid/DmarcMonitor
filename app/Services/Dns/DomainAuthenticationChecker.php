@@ -258,7 +258,8 @@ class DomainAuthenticationChecker
      * that has since been removed from DNS stops being reported as configured.
      * The most recently seen configured selector is kept as the primary one.
      * When the MX records point at a known mail provider, the selectors it
-     * signs with are checked too, even before any report has shown them. An
+     * signs with are checked too, even before any report has shown them, as
+     * are the selectors added to the domain by hand. An
      * expected selector without a key that already is a CNAME (as Microsoft 365
      * asks for) keeps the CNAME's target: the provider publishes the key there
      * once DKIM signing is turned on, so the domain is ready to enable it.
@@ -278,7 +279,7 @@ class DomainAuthenticationChecker
 
         $provider = $this->detectMailProvider($domain->fqdn);
         $expectedSelectors = $provider?->dkimSelectors() ?? [];
-        $selectors = $selectors->merge($expectedSelectors)->unique()->values();
+        $selectors = $selectors->merge($domain->manualDkimSelectors())->merge($expectedSelectors)->unique()->values();
 
         $providerColumns = ['mail_provider' => $provider?->value, 'dkim_expected_selectors' => null];
 

@@ -94,6 +94,34 @@ class DomainDnsStatusTest extends TestCase
         $this->assertTrue($inactive->fresh()->is_active);
     }
 
+    public function test_a_dkim_selector_can_be_added_by_hand_and_is_checked_right_away(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['fqdn' => 'example.com', 'dkim_status' => 'unknown']);
+        $this->app->instance(DomainAuthenticationChecker::class, new DomainAuthenticationChecker(
+            fn (string $hostname) => $hostname === 'mailer._domainkey.example.com' ? ['v=DKIM1; k=rsa; p=abc'] : [],
+            fn () => [],
+            fn () => null,
+        ));
+
+        $component = Volt::actingAs($user)->test('admin.domains')
+            ->call('toggleExpand', $domain->id)
+            ->set('newDkimSelector', 'Mailer._domainkey.example.com')
+            ->call('addDkimSelector', $domain->id)
+            ->assertHasNoErrors()
+            ->assertSee('Configured');
+
+        $this->assertSame(['mailer'], $domain->fresh()->dkim_manual_selectors);
+        $this->assertSame('valid', $domain->fresh()->dkim_status);
+
+        $component->set('newDkimSelector', 'mailer')->call('addDkimSelector', $domain->id)->assertHasErrors('newDkimSelector')
+            ->set('newDkimSelector', 'bad selector!')->call('addDkimSelector', $domain->id)->assertHasErrors('newDkimSelector')
+            ->call('removeDkimSelector', $domain->id, 'mailer');
+
+        $this->assertNull($domain->fresh()->dkim_manual_selectors);
+        $this->assertSame('unknown', $domain->fresh()->dkim_status);
+    }
+
     public function test_recheck_button_reruns_the_authentication_checker_and_updates_the_domain(): void
     {
         $user = User::factory()->create();

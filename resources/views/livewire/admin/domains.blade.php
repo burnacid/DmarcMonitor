@@ -15,6 +15,7 @@ use App\Support\SpfRecord;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Url;
 use Livewire\Volt\Component;
@@ -51,6 +52,7 @@ new #[Layout('layouts.app')] class extends Component
 
     public ?int $editingId = null;
     public ?int $expandedId = null;
+    public string $newDkimSelector = '';
 
     public string $fqdn = '';
     public ?int $organisation_id = null;
@@ -165,6 +167,60 @@ new #[Layout('layouts.app')] class extends Component
     public function toggleExpand(int $id): void
     {
         $this->expandedId = $this->expandedId === $id ? null : $id;
+        $this->reset('newDkimSelector');
+        $this->resetErrorBag('newDkimSelector');
+    }
+
+    /**
+     * Adds a selector that hasn't shown up in reports yet, and checks DNS
+     * right away so the domain's DKIM status includes it.
+     */
+    public function addDkimSelector(int $id): void
+    {
+        $domain = Domain::findOrFail($id);
+        abort_unless(auth()->user()->canAccessOrganisation($domain->organisation_id), 404);
+
+        $this->newDkimSelector = strtolower(trim(preg_replace('/\._domainkey(\..*)?$/i', '', trim($this->newDkimSelector))));
+
+        $this->validate([
+            'newDkimSelector' => [
+                'required', 'max:63',
+                'regex:/^[a-z0-9_](?:[a-z0-9_-]*[a-z0-9])?(?:\.[a-z0-9_](?:[a-z0-9_-]*[a-z0-9])?)*$/',
+                Rule::notIn($domain->manualDkimSelectors()),
+            ],
+        ], ['newDkimSelector.not_in' => __('This selector has already been added.')], ['newDkimSelector' => __('selector')]);
+
+        $domain->update(['dkim_manual_selectors' => [...$domain->manualDkimSelectors(), $this->newDkimSelector]]);
+
+        AuditLogger::record(
+            action: 'domain.dkim_selector_added',
+            description: 'Added DKIM selector '.$this->newDkimSelector.' to '.$domain->fqdn,
+            subject: $domain,
+            organisationId: $domain->organisation_id,
+            context: ['selector' => $this->newDkimSelector],
+        );
+
+        $this->reset('newDkimSelector');
+        app(DomainAuthenticationChecker::class)->checkAndStore($domain);
+    }
+
+    public function removeDkimSelector(int $id, string $selector): void
+    {
+        $domain = Domain::findOrFail($id);
+        abort_unless(auth()->user()->canAccessOrganisation($domain->organisation_id), 404);
+
+        $remaining = array_values(array_diff($domain->manualDkimSelectors(), [$selector]));
+        $domain->update(['dkim_manual_selectors' => $remaining === [] ? null : $remaining]);
+
+        AuditLogger::record(
+            action: 'domain.dkim_selector_removed',
+            description: 'Removed DKIM selector '.$selector.' from '.$domain->fqdn,
+            subject: $domain,
+            organisationId: $domain->organisation_id,
+            context: ['selector' => $selector],
+        );
+
+        app(DomainAuthenticationChecker::class)->checkAndStore($domain);
     }
 
     public function create(): void
@@ -951,6 +1007,10 @@ new #[Layout('layouts.app')] class extends Component
                                                 @endif
 
                                                 <x-record-history :entries="$domain->recordHistories->where('type', \App\Models\DomainRecordHistory::TYPE_DMARC)" />
+
+                                                <x-secondary-button type="button" wire:click="openGenerator({{ $domain->id }})" class="mt-3">
+                                                    {{ __('DMARC editor') }}
+                                                </x-secondary-button>
                                             </div>
                                             <div>
                                                 <h4 class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('SPF') }}</h4>
@@ -1032,6 +1092,34 @@ new #[Layout('layouts.app')] class extends Component
                                                         @endforeach
                                                     </ul>
                                                 @endif
+
+                                                <h5 class="mt-3 text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ __('Added by hand') }}</h5>
+                                                @if ($domain->manualDkimSelectors() !== [])
+                                                    <ul class="mt-1 space-y-1">
+                                                        @foreach ($domain->manualDkimSelectors() as $manualSelector)
+                                                            @php $isConfigured = in_array($manualSelector, array_column($configuredSelectors, 'selector'), true); @endphp
+                                                            <li wire:key="dkim-manual-{{ $domain->id }}-{{ $manualSelector }}" class="text-xs text-gray-600 dark:text-gray-300 flex flex-wrap items-center gap-x-2 gap-y-0.5">
+                                                                <span class="font-mono">{{ $manualSelector }}</span>
+                                                                @if ($isConfigured)
+                                                                    <span class="inline-flex items-center rounded-full bg-indigo-100 dark:bg-indigo-900 px-1.5 py-0.5 text-[10px] font-medium text-indigo-800 dark:text-indigo-200">{{ __('Configured') }}</span>
+                                                                @else
+                                                                    <span class="inline-flex items-center rounded-full bg-red-50 dark:bg-red-900/40 px-1.5 py-0.5 text-[10px] font-medium text-red-700 dark:text-red-300">{{ __('No record found') }}</span>
+                                                                @endif
+                                                                <button type="button" wire:click="removeDkimSelector({{ $domain->id }}, '{{ $manualSelector }}')" wire:confirm="{{ __('Remove this selector?') }}" class="text-red-600 dark:text-red-400 hover:text-red-900 dark:hover:text-red-300">{{ __('Remove') }}</button>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                @endif
+                                                <form wire:submit="addDkimSelector({{ $domain->id }})" class="mt-2 flex items-start gap-2">
+                                                    <div class="flex-1">
+                                                        <x-text-input wire:model="newDkimSelector" type="text" class="block w-full text-xs font-mono py-1" placeholder="selector1" aria-label="{{ __('DKIM selector') }}" />
+                                                        <x-input-error :messages="$errors->get('newDkimSelector')" class="mt-1" />
+                                                    </div>
+                                                    <x-secondary-button type="submit" class="!py-1.5 !px-3">
+                                                        <span wire:loading.remove wire:target="addDkimSelector">{{ __('Add') }}</span>
+                                                        <span wire:loading wire:target="addDkimSelector">{{ __('Checking…') }}</span>
+                                                    </x-secondary-button>
+                                                </form>
                                             </div>
                                         </div>
 
