@@ -6,6 +6,7 @@ use App\Models\AggregateReport;
 use App\Models\AggregateReportRecord;
 use App\Models\Domain;
 use App\Models\Organisation;
+use App\Models\SpfPreset;
 use App\Models\User;
 use App\Services\Dns\SpfAnalyzer;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -67,7 +68,7 @@ class SpfEditorTest extends TestCase
             ->set('spfAddValue', '192.0.2.0/24')
             ->call('addSpfTerm')
             ->assertHasNoErrors()
-            ->call('addSpfPreset', 'microsoft365')
+            ->call('addSpfPreset', SpfPreset::where('label', 'Microsoft 365')->value('id'))
             ->assertSet('spfDraft', 'v=spf1 ip4:192.0.2.0/24 include:spf.protection.outlook.com -all')
             ->call('setSpfAll', '~')
             ->call('removeSpfTerm', 0)
@@ -86,6 +87,69 @@ class SpfEditorTest extends TestCase
             ->call('addSpfTerm')
             ->assertHasErrors('spfAddValue')
             ->assertSet('spfDraft', 'v=spf1 -all');
+    }
+
+    public function test_an_exists_term_with_macros_can_be_added_and_keeps_its_case(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['spf_record' => 'v=spf1 -all']);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->call('openSpfEditor', $domain->id)
+            ->set('spfAddMechanism', 'exists')
+            ->set('spfAddValue', '')
+            ->call('addSpfTerm')
+            ->assertHasErrors('spfAddValue')
+            ->set('spfAddValue', 'not a domain')
+            ->call('addSpfTerm')
+            ->assertHasErrors('spfAddValue')
+            ->set('spfAddValue', '%{I}.%{ir}._spf.Example.com')
+            ->call('addSpfTerm')
+            ->assertHasNoErrors()
+            ->assertSet('spfDraft', 'v=spf1 exists:%{I}.%{ir}._spf.Example.com -all');
+    }
+
+    public function test_the_presets_from_the_settings_are_offered(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['spf_record' => 'v=spf1 -all']);
+        $preset = SpfPreset::factory()->create(['label' => 'Acme Mail', 'mechanisms' => 'include:used.test ip4:203.0.113.0/24']);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->call('openSpfEditor', $domain->id)
+            ->assertSee('Acme Mail')
+            ->assertSee('Manage presets')
+            ->call('addSpfPreset', $preset->id)
+            ->assertSet('spfDraft', 'v=spf1 include:used.test ip4:203.0.113.0/24 -all');
+    }
+
+    public function test_an_ip_can_be_tested_against_the_draft(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['spf_record' => 'v=spf1 include:used.test -all']);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->call('openSpfEditor', $domain->id)
+            ->set('spfTestIp', '192.0.2.44')
+            ->assertSee('Pass: this IP may send')
+            ->assertSee('include:used.test › ip4:192.0.2.0/24')
+            ->set('spfTestIp', '198.51.100.1')
+            ->assertSee('Fail: receivers should reject')
+            ->set('spfTestIp', 'not-an-ip')
+            ->assertSee('Not a valid IP address.');
+    }
+
+    public function test_flatten_suggestions_are_grouped_under_a_collapsed_toggle(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['spf_record' => 'v=spf1 include:used.test include:unused.test -all']);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->call('openSpfEditor', $domain->id)
+            ->assertSeeInOrder(['2 flatten suggestions', 'Flatten include:used.test', 'Flatten include:unused.test'])
+            ->assertSeeHtml('x-show="showFlatten"')
+            ->call('applySpfSuggestion', 'flatten:used.test')
+            ->assertSet('spfDraft', 'v=spf1 ip4:192.0.2.0/24 include:unused.test -all');
     }
 
     public function test_an_include_no_reported_source_uses_can_be_removed_with_a_suggestion(): void

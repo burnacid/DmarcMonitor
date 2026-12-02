@@ -63,6 +63,65 @@ class DomainDnsStatusTest extends TestCase
             ->assertSeeInOrder(['aaa-missing.test', 'ccc-weak.test', 'bbb-valid.test']);
     }
 
+    public function test_the_organisation_column_is_only_shown_when_domains_can_belong_to_different_organisations(): void
+    {
+        $user = User::factory()->create();
+        $alpha = Organisation::factory()->create(['name' => 'Alpha BV']);
+        Domain::factory()->create(['fqdn' => 'alpha.test', 'organisation_id' => $alpha->id]);
+
+        Volt::actingAs($user)->test('admin.domains')->assertDontSeeHtml('data-label="Organisation"');
+
+        Domain::factory()->create(['fqdn' => 'zulu.test', 'organisation_id' => Organisation::factory()->create(['name' => 'Zulu BV'])->id]);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->assertSeeHtml('data-label="Organisation"')
+            ->set('organisationFilter', (string) $alpha->id)
+            ->assertDontSeeHtml('data-label="Organisation"')
+            ->assertSee('alpha.test');
+    }
+
+    public function test_only_inactive_domains_show_a_status_badge_that_activates_them(): void
+    {
+        $user = User::factory()->create();
+        $active = Domain::factory()->create(['fqdn' => 'active.test', 'is_active' => true]);
+        $inactive = Domain::factory()->create(['fqdn' => 'inactive.test', 'is_active' => false]);
+
+        Volt::actingAs($user)->test('admin.domains')
+            ->assertSeeHtml('wire:click="toggleActive('.$inactive->id.')" title="Click to activate"')
+            ->assertDontSeeHtml('wire:click="toggleActive('.$active->id.')" title="Click to activate"')
+            ->call('toggleActive', $inactive->id);
+
+        $this->assertTrue($inactive->fresh()->is_active);
+    }
+
+    public function test_a_dkim_selector_can_be_added_by_hand_and_is_checked_right_away(): void
+    {
+        $user = User::factory()->create();
+        $domain = Domain::factory()->create(['fqdn' => 'example.com', 'dkim_status' => 'unknown']);
+        $this->app->instance(DomainAuthenticationChecker::class, new DomainAuthenticationChecker(
+            fn (string $hostname) => $hostname === 'mailer._domainkey.example.com' ? ['v=DKIM1; k=rsa; p=abc'] : [],
+            fn () => [],
+            fn () => null,
+        ));
+
+        $component = Volt::actingAs($user)->test('admin.domains')
+            ->call('toggleExpand', $domain->id)
+            ->set('newDkimSelector', 'Mailer._domainkey.example.com')
+            ->call('addDkimSelector', $domain->id)
+            ->assertHasNoErrors()
+            ->assertSee('Configured');
+
+        $this->assertSame(['mailer'], $domain->fresh()->dkim_manual_selectors);
+        $this->assertSame('valid', $domain->fresh()->dkim_status);
+
+        $component->set('newDkimSelector', 'mailer')->call('addDkimSelector', $domain->id)->assertHasErrors('newDkimSelector')
+            ->set('newDkimSelector', 'bad selector!')->call('addDkimSelector', $domain->id)->assertHasErrors('newDkimSelector')
+            ->call('removeDkimSelector', $domain->id, 'mailer');
+
+        $this->assertNull($domain->fresh()->dkim_manual_selectors);
+        $this->assertSame('unknown', $domain->fresh()->dkim_status);
+    }
+
     public function test_recheck_button_reruns_the_authentication_checker_and_updates_the_domain(): void
     {
         $user = User::factory()->create();

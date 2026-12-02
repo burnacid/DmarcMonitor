@@ -19,13 +19,14 @@ class Domain extends Model
     protected $fillable = [
         'organisation_id', 'fqdn', 'is_active', 'notes',
         'dmarc_status', 'dmarc_record', 'dmarc_report_authorizations', 'spf_status', 'spf_record', 'spf_lookup_count',
-        'dkim_status', 'dkim_selector', 'dkim_record', 'dkim_selectors', 'mail_provider', 'dkim_expected_selectors', 'dns_checked_at',
+        'dkim_status', 'dkim_selector', 'dkim_record', 'dkim_selectors', 'dkim_manual_selectors', 'mail_provider', 'dkim_expected_selectors', 'dns_checked_at',
     ];
 
     protected $casts = [
         'is_active' => 'boolean',
         'dmarc_report_authorizations' => 'array',
         'dkim_selectors' => 'array',
+        'dkim_manual_selectors' => 'array',
         'mail_provider' => MailProvider::class,
         'dkim_expected_selectors' => 'array',
         'dns_checked_at' => 'datetime',
@@ -49,6 +50,17 @@ class Domain extends Model
         }
 
         return [];
+    }
+
+    /**
+     * Selectors added by hand, for mail that hasn't shown up in reports
+     * yet. Each DNS check looks them up like the selectors seen in reports.
+     *
+     * @return list<string>
+     */
+    public function manualDkimSelectors(): array
+    {
+        return $this->dkim_manual_selectors ?? [];
     }
 
     /**

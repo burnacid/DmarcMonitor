@@ -2,6 +2,21 @@
 
 All notable changes to DMARC Monitor are listed here. Versions follow the [VERSION](VERSION) file and the Docker image tags.
 
+## [1.10.0]
+
+### Added
+
+- **IP tester in the SPF editor**: type an IPv4 or IPv6 address under "Test an IP address" to see what the draft record gives mail from it: Pass, Fail, Soft fail, Neutral, None or Permanent error. It follows includes, redirects and the a and mx mechanisms, and shows the terms that decided it, for example `include:_spf.google.com › ip4:209.85.128.0/17`. When a ptr, exists or macro term decides it, the result is "Unknown", because those depend on the sender and can't be checked in advance. The test updates as you edit the record.
+- **exists in the SPF editor**: the add row now offers the `exists` mechanism, with macros such as `exists:%{i}._spf.example.com`. Macro letters keep their case, because an uppercase letter means the value is URL-encoded.
+- **Configurable SPF presets** under Settings > SPF Presets: add, edit or delete the services offered under "Add a service" in the SPF editor. A preset can add several mechanisms at once (include, ip4, ip6, a, mx and exists), for example `include:_spf.example.com ip4:192.0.2.0/24`. The six built-in services (Microsoft 365, Google Workspace, Mailchimp, SendGrid, Amazon SES and Mailgun) are added as presets on upgrade. Admins see a "Manage presets" link in the editor.
+- **Add DKIM selectors by hand**: expand a domain and enter a selector under "Added by hand" in the DKIM section, for a selector that hasn't shown up in aggregate reports yet. It's checked in DNS right away, and on every later check, like the selectors seen in reports, and is marked "Configured" or "No record found". You can paste the full host name (`selector1._domainkey.example.com`); only the selector is kept. Remove it with the Remove link.
+- **DMARC editor button**: an expanded domain's DMARC section now has a "DMARC editor" button, like the SPF section's "SPF editor". It opens the DMARC record generator on the domain's current record, so you can change it without going through the "Path to enforcement" step.
+
+### Changed
+
+- **Less cluttered Domains table**, so it fits without scrolling sideways. Recheck, Edit and Delete are now icon buttons, with a new pause/play button to deactivate or activate a domain. The Status column is gone: only inactive domains show an "Inactive" badge next to their name (click it to activate). The Organisation column only shows when domains from more than one organisation are listed; when you filter on one organisation it's hidden. Long organisation names, readiness hints and DKIM selectors now wrap or are shortened, and cells have less padding.
+- The SPF editor's flatten suggestions ("Flatten include:…" and "Replace … with its addresses") are now collapsed under a "N flatten suggestions" toggle, so the other suggestions are easier to find. Click it to show them.
+
 ## [1.9.0]
 
 ### Added
