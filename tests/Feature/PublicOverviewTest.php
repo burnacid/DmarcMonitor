@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\AggregateReport;
 use App\Models\AggregateReportRecord;
 use App\Models\AlertEvent;
+use App\Models\AlertRule;
 use App\Models\DashboardAllowedIp;
 use App\Models\DashboardSetting;
 use App\Models\Domain;
@@ -92,6 +93,32 @@ class PublicOverviewTest extends TestCase
 
         $this->assertSame(1, $response->viewData('alertCount'));
         $this->assertSame(1, $response->viewData('totals')['domains']);
+    }
+
+    public function test_new_domain_alerts_for_inactive_domains_are_shown(): void
+    {
+        DashboardAllowedIp::factory()->create(['address' => '203.0.113.7']);
+        $discovered = Domain::factory()->create(['fqdn' => 'just-discovered.test', 'is_active' => false]);
+        $rule = AlertRule::factory()->create(['type' => 'new_domain_discovered']);
+        AlertEvent::factory()->create(['alert_rule_id' => $rule->id, 'domain_id' => $discovered->id]);
+
+        $response = $this->getWall()->assertOk()->assertSee('just-discovered.test');
+
+        $this->assertSame(1, $response->viewData('alertCount'));
+        $this->assertSame(0, $response->viewData('totals')['domains']);
+    }
+
+    public function test_logged_in_users_only_see_new_domain_alerts_within_their_organisations(): void
+    {
+        $viewer = User::factory()->viewer()->create(['all_organisations' => false]);
+        $viewer->organisations()->attach(Organisation::factory()->create()->id);
+        $rule = AlertRule::factory()->create(['type' => 'new_domain_discovered']);
+        $others = Domain::factory()->create(['organisation_id' => Organisation::factory(), 'is_active' => false]);
+        AlertEvent::factory()->create(['alert_rule_id' => $rule->id, 'domain_id' => $others->id]);
+
+        $response = $this->actingAs($viewer)->get(route('public.overview'))->assertOk();
+
+        $this->assertSame(0, $response->viewData('alertCount'));
     }
 
     public function test_top_failing_sources_are_shown_for_active_domains_only(): void

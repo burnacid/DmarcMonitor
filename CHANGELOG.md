@@ -2,6 +2,12 @@
 
 All notable changes to DMARC Monitor are listed here. Versions follow the [VERSION](VERSION) file and the Docker image tags.
 
+## [Unreleased]
+
+### Fixed
+
+- "New domain discovered" alerts didn't show on the wallboard, because the wallboard leaves out inactive domains and a newly discovered domain is always inactive. These alerts are now listed and counted there. Other alerts of inactive domains are still left out.
+
 ## [1.10.0]
 
 ### Added
