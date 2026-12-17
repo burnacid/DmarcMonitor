@@ -62,7 +62,17 @@ new class extends Component
             loading: false,
             error: null,
             supported: false,
-            init() { this.supported = window.Passkeys?.isSupported() ?? false; },
+            init() {
+                this.supported = window.Passkeys?.isSupported() ?? false;
+
+                // Coming back from the password confirmation: pick up the name typed before and carry on.
+                const pendingName = sessionStorage.getItem('passkey-pending-name');
+                sessionStorage.removeItem('passkey-pending-name');
+                if (pendingName && this.supported) {
+                    this.name = pendingName;
+                    this.$nextTick(() => this.register());
+                }
+            },
             async register() {
                 this.error = null;
                 this.loading = true;
@@ -72,6 +82,7 @@ new class extends Component
                     $wire.$refresh();
                 } catch (e) {
                     if (e?.message === 'Password confirmation required.') {
+                        sessionStorage.setItem('passkey-pending-name', this.name);
                         window.location.href = '{{ route('password.confirm') }}?redirect=' + encodeURIComponent(window.location.pathname);
                         return;
                     }
