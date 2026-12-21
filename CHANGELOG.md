@@ -7,6 +7,7 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 ### Fixed
 
 - "New domain discovered" alerts didn't show on the wallboard, because the wallboard leaves out inactive domains and a newly discovered domain is always inactive. These alerts are now listed and counted there. Other alerts of inactive domains are still left out.
+- A short network problem, such as a DNS lookup timing out, no longer makes a Microsoft 365 mailbox poll fail right away. Signing in to Microsoft and reading the mailbox are now tried a second time when the connection fails.
 
 ## [1.10.0]
 

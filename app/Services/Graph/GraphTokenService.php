@@ -6,7 +6,6 @@ use App\Models\Microsoft365MailAccount;
 use App\Models\Microsoft365SendAccount;
 use Illuminate\Http\Client\Response;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 class GraphTokenService
@@ -19,7 +18,7 @@ class GraphTokenService
     public function getAccessToken(string $tenantId, string $clientId, string $clientSecret): string
     {
         return Cache::remember($this->cacheKey($tenantId, $clientId, $clientSecret), now()->addMinutes(50), function () use ($tenantId, $clientId, $clientSecret) {
-            $response = Http::asForm()->post("https://login.microsoftonline.com/{$tenantId}/oauth2/v2.0/token", [
+            $response = GraphHttp::retrying()->asForm()->post("https://login.microsoftonline.com/{$tenantId}/oauth2/v2.0/token", [
                 'grant_type' => 'client_credentials',
                 'client_id' => $clientId,
                 'client_secret' => $clientSecret,
