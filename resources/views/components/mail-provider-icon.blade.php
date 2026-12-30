@@ -27,7 +27,7 @@
                 @break
             @default
                 <span @class([
-                    'flex h-4 w-4 items-center justify-center rounded text-[10px] font-bold leading-none text-white',
+                    'flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-bold leading-none text-white',
                     'bg-violet-600' => $provider === \App\Support\MailProvider::ProtonMail,
                     'bg-blue-600' => $provider === \App\Support\MailProvider::Fastmail,
                 ]) aria-hidden="true">{{ mb_substr($provider->label(), 0, 1) }}</span>

@@ -11,6 +11,7 @@ use Illuminate\Http\Client\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Tests\TestCase;
 
 class GraphIngestionServiceTest extends TestCase
@@ -76,6 +77,61 @@ class GraphIngestionServiceTest extends TestCase
 
         $this->assertNull($account->refresh()->last_error);
         Http::assertSent(fn ($request) => str_contains($request->url(), '/mailFolders/inbox-id/messages'));
+    }
+
+    public function test_it_retries_when_a_connection_fails_once(): void
+    {
+        Sleep::fake();
+        Http::fake([
+            'login.microsoftonline.com/*' => Http::sequence()
+                ->pushFailedConnection('cURL error 28: Resolving timed out')
+                ->push(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'graph.microsoft.com/v1.0/users/*/mailFolders?*' => Http::sequence()
+                ->pushFailedConnection('cURL error 28: Resolving timed out')
+                ->push(['value' => [['id' => 'inbox-id']]]),
+            'graph.microsoft.com/v1.0/users/*/mailFolders/*/messages*' => Http::sequence()
+                ->pushFailedConnection('cURL error 28: Resolving timed out')
+                ->push(['value' => []]),
+        ]);
+
+        $account = Microsoft365MailAccount::factory()->create();
+
+        (new GraphIngestionService)->pollAccount($account);
+
+        $this->assertNull($account->refresh()->last_error);
+        Sleep::assertSleptTimes(3);
+    }
+
+    public function test_it_records_the_error_when_the_connection_keeps_failing(): void
+    {
+        Sleep::fake();
+        Http::fake([
+            'login.microsoftonline.com/*' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'graph.microsoft.com/*' => Http::failedConnection('cURL error 28: Resolving timed out'),
+        ]);
+
+        $account = Microsoft365MailAccount::factory()->create();
+
+        (new GraphIngestionService)->pollAccount($account);
+
+        $this->assertStringContainsString('Resolving timed out', $account->refresh()->last_error);
+        $this->assertSame(1, $account->consecutive_failures);
+        Sleep::assertSleptTimes(1);
+    }
+
+    public function test_it_does_not_retry_an_error_response(): void
+    {
+        Http::fake([
+            'login.microsoftonline.com/*' => Http::response(['access_token' => 'test-token', 'expires_in' => 3600]),
+            'graph.microsoft.com/*' => Http::response(['error' => ['message' => 'Access is denied.']], 403),
+        ]);
+
+        $account = Microsoft365MailAccount::factory()->create();
+
+        (new GraphIngestionService)->pollAccount($account);
+
+        $this->assertSame('Access is denied.', $account->refresh()->last_error);
+        Http::assertSentCount(2);
     }
 
     public function test_it_counts_a_failed_attachment_download_as_failed(): void

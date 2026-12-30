@@ -90,7 +90,7 @@ class GraphIngestionService
                 }
 
                 try {
-                    $response = Http::withToken($token)->get($url);
+                    $response = GraphHttp::retrying()->withToken($token)->get($url);
 
                     if ($response->failed()) {
                         throw new RuntimeException($response->json('error.message') ?? $response->body());
@@ -168,7 +168,7 @@ class GraphIngestionService
             // following @odata.nextLink: deleted messages drop out of the
             // results, so a skip-based next page would jump past survivors.
             for ($batch = 0; $batch < self::MAX_BATCHES_PER_RUN; $batch++) {
-                $response = Http::withToken($token)->get($url);
+                $response = GraphHttp::retrying()->withToken($token)->get($url);
 
                 if ($response->failed()) {
                     throw new RuntimeException($response->json('error.message') ?? $response->body());
@@ -214,7 +214,7 @@ class GraphIngestionService
         // Only base microsoft.graph.attachment properties may be selected on the
         // collection: contentBytes exists solely on fileAttachment, so Graph
         // rejects it here. Content is downloaded per attachment instead.
-        $attachmentsResponse = Http::withToken($token)->get(
+        $attachmentsResponse = GraphHttp::retrying()->withToken($token)->get(
             "https://graph.microsoft.com/v1.0/users/{$mailbox}/messages/{$message['id']}/attachments",
             ['$select' => 'id,name,contentType,size'],
         );
@@ -325,7 +325,7 @@ class GraphIngestionService
         try {
             $feedbackText = $this->downloadAttachment($feedbackAttachment, $message, $token, $mailbox);
 
-            $rawResponse = Http::withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/messages/{$message['id']}/\$value");
+            $rawResponse = GraphHttp::retrying()->withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/messages/{$message['id']}/\$value");
             $rawMessage = $rawResponse->successful() ? $rawResponse->body() : $feedbackText;
 
             $storedPath = "dmarc-attachments/graph-{$account->id}/".Str::uuid().'.eml';
@@ -367,7 +367,7 @@ class GraphIngestionService
             throw new RuntimeException("Attachment [{$name}] has no id.");
         }
 
-        $response = Http::withToken($token)->get(
+        $response = GraphHttp::retrying()->withToken($token)->get(
             "https://graph.microsoft.com/v1.0/users/{$mailbox}/messages/{$message['id']}/attachments/".rawurlencode($attachmentId).'/$value',
         );
 

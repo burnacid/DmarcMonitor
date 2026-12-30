@@ -99,12 +99,12 @@ new #[Layout('layouts.app')] class extends Component
 
 <div>
     <div class="space-y-6">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 text-sm text-gray-700 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 text-sm text-gray-700 dark:text-gray-300">
             <p>{{ __('The logo and accent colour are used on every PDF report — both the management and the technical organisation report.') }}</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <form wire:submit="save" class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+            <form wire:submit="save" class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                 <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Branding') }}</h3>
 
                 <div class="mt-4">
@@ -139,7 +139,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
             </form>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                 <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Preview') }}</h3>
 
                 {{-- Mirrors the top of the management PDF; always light, like the printed page. --}}

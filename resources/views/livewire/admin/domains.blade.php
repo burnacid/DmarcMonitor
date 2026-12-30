@@ -788,7 +788,7 @@ new #[Layout('layouts.app')] class extends Component
     <div class="py-8">
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end gap-4 mb-4">
-                <div class="flex-1 min-w-[12rem] max-w-sm">
+                <div class="flex-1 min-w-48 max-w-sm">
                     <x-input-label for="domain_search" :value="__('Search')" />
                     <x-text-input wire:model.live.debounce.400ms="search" id="domain_search" type="search" placeholder="example.com" class="mt-1 block w-full text-sm" />
                 </div>
@@ -805,12 +805,12 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
 
                 <label class="inline-flex items-center gap-2 pb-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model.live="needsAttention" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model.live="needsAttention" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Needs attention') }}
                 </label>
 
                 <label class="inline-flex items-center gap-2 pb-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model.live="hideInactive" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model.live="hideInactive" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Hide inactive') }}
                 </label>
 
@@ -850,7 +850,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -897,7 +897,7 @@ new #[Layout('layouts.app')] class extends Component
                                     @endif
                                 </td>
                                 @if ($showOrganisation)
-                                    <td data-label="{{ __('Organisation') }}" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 md:max-w-[14rem] max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                    <td data-label="{{ __('Organisation') }}" class="px-4 py-3 text-sm text-gray-500 dark:text-gray-400 md:max-w-56 max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                         <span>
                                             {{ $domain->organisation?->name ?? '—' }}
                                             @unless ($domain->organisation_id)
@@ -906,7 +906,7 @@ new #[Layout('layouts.app')] class extends Component
                                         </span>
                                     </td>
                                 @endif
-                                <td data-label="{{ __('Policy') }}" class="px-4 py-3 md:min-w-[11rem] md:max-w-[15rem] max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
+                                <td data-label="{{ __('Policy') }}" class="px-4 py-3 md:min-w-44 md:max-w-60 max-md:flex max-md:justify-between max-md:items-center max-md:gap-3 max-md:px-0 max-md:py-0 max-md:before:content-[attr(data-label)] max-md:before:text-xs max-md:before:font-medium max-md:before:uppercase max-md:before:tracking-wider max-md:before:text-gray-500 dark:max-md:before:text-gray-400">
                                     <span class="max-md:text-right">
                                         <x-policy-badge :policy="$domainHealth['policy'] ?? null" />
                                         @if ($domainHealth)
@@ -939,7 +939,7 @@ new #[Layout('layouts.app')] class extends Component
                                         <span class="inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium {{ $this->authStatusBadgeClass($domain->dkim_status) }}">{{ $this->authStatusLabel($domain->dkim_status) }}</span>
                                         @if ($domain->dkim_status === 'valid')
                                             @php $configuredSelectorNames = collect($domain->configuredDkimSelectors())->pluck('selector'); @endphp
-                                            <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 font-mono md:max-w-[10rem] md:truncate" title="{{ $configuredSelectorNames->implode(', ') }}">
+                                            <div class="text-xs text-gray-400 dark:text-gray-500 mt-0.5 font-mono md:max-w-40 md:truncate" title="{{ $configuredSelectorNames->implode(', ') }}">
                                                 {{ $configuredSelectorNames->first() }}@if ($configuredSelectorNames->count() > 1) <span class="font-sans">{{ __('+:count more', ['count' => $configuredSelectorNames->count() - 1]) }}</span>@endif
                                             </div>
                                         @elseif ($domain->dkim_status === 'unknown')
@@ -1115,7 +1115,7 @@ new #[Layout('layouts.app')] class extends Component
                                                         <x-text-input wire:model="newDkimSelector" type="text" class="block w-full text-xs font-mono py-1" placeholder="selector1" aria-label="{{ __('DKIM selector') }}" />
                                                         <x-input-error :messages="$errors->get('newDkimSelector')" class="mt-1" />
                                                     </div>
-                                                    <x-secondary-button type="submit" class="!py-1.5 !px-3">
+                                                    <x-secondary-button type="submit" class="py-1.5! px-3!">
                                                         <span wire:loading.remove wire:target="addDkimSelector">{{ __('Add') }}</span>
                                                         <span wire:loading wire:target="addDkimSelector">{{ __('Checking…') }}</span>
                                                     </x-secondary-button>
@@ -1202,13 +1202,13 @@ new #[Layout('layouts.app')] class extends Component
             </div>
 
             <div class="mt-6 flex items-center">
-                <input wire:model="is_active" id="is_active" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                <input wire:model="is_active" id="is_active" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                 <label for="is_active" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Active') }}</label>
             </div>
 
             <div class="mt-6">
                 <x-input-label for="notes" :value="__('Notes')" />
-                <textarea wire:model="notes" id="notes" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
+                <textarea wire:model="notes" id="notes" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs"></textarea>
                 <x-input-error :messages="$errors->get('notes')" class="mt-2" />
             </div>
 
@@ -1226,7 +1226,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-6">
                 <x-input-label for="bulk_domains" :value="__('Domains')" />
-                <textarea wire:model="bulkDomains" id="bulk_domains" rows="8" placeholder="example.com&#10;example.org" class="mt-1 block w-full font-mono text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
+                <textarea wire:model="bulkDomains" id="bulk_domains" rows="8" placeholder="example.com&#10;example.org" class="mt-1 block w-full font-mono text-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs"></textarea>
                 <x-input-error :messages="$errors->get('bulkDomains')" class="mt-2" />
             </div>
 
@@ -1245,11 +1245,11 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
                 <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model="bulkIsActive" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="bulkIsActive" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Active') }}
                 </label>
                 <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model="bulkCheckDns" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="bulkCheckDns" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Check DNS records now') }}
                 </label>
             </div>
@@ -1289,7 +1289,7 @@ new #[Layout('layouts.app')] class extends Component
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                     <x-input-label for="gen_policy" :value="__('Policy (p)')" />
-                    <select wire:model.live="genPolicy" id="gen_policy" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="genPolicy" id="gen_policy" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="none">none</option>
                         <option value="quarantine">quarantine</option>
                         <option value="reject">reject</option>
@@ -1301,7 +1301,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
                 <div>
                     <x-input-label for="gen_sp" :value="__('Subdomain policy (sp)')" />
-                    <select wire:model.live="genSubdomainPolicy" id="gen_sp" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="genSubdomainPolicy" id="gen_sp" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="">{{ __('Same as p') }}</option>
                         <option value="none">none</option>
                         <option value="quarantine">quarantine</option>
@@ -1325,14 +1325,14 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
                 <div>
                     <x-input-label for="gen_adkim" :value="__('DKIM alignment')" />
-                    <select wire:model.live="genAdkim" id="gen_adkim" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="genAdkim" id="gen_adkim" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="r">{{ __('Relaxed') }}</option>
                         <option value="s">{{ __('Strict') }}</option>
                     </select>
                 </div>
                 <div>
                     <x-input-label for="gen_aspf" :value="__('SPF alignment')" />
-                    <select wire:model.live="genAspf" id="gen_aspf" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="genAspf" id="gen_aspf" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="r">{{ __('Relaxed') }}</option>
                         <option value="s">{{ __('Strict') }}</option>
                     </select>
@@ -1414,7 +1414,7 @@ new #[Layout('layouts.app')] class extends Component
                             <span wire:loading wire:target="spfDraft" class="text-gray-400 dark:text-gray-500">{{ __('Checking…') }}</span>
                         </div>
                     </div>
-                    <textarea wire:model.live.debounce.500ms="spfDraft" id="spf_draft" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm font-mono"></textarea>
+                    <textarea wire:model.live.debounce.500ms="spfDraft" id="spf_draft" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm font-mono"></textarea>
 
                     @if ($spfAnalysis['warnings'] !== [])
                         <ul class="mt-2 space-y-1">
@@ -1435,7 +1435,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
 
                 <div class="mt-4 grid grid-cols-1 sm:grid-cols-4 gap-2 items-start">
-                    <select wire:model.live="spfAddMechanism" aria-label="{{ __('Mechanism') }}" class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="spfAddMechanism" aria-label="{{ __('Mechanism') }}" class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         @foreach (\App\Support\SpfRecord::ADDABLE_MECHANISMS as $mechanism)
                             <option value="{{ $mechanism }}">{{ $mechanism }}</option>
                         @endforeach

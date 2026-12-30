@@ -19,7 +19,7 @@ new #[Layout('layouts.app')] class extends Component
                 &larr; {{ __('Back to Help') }}
             </a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="what-it-shows" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('What it shows') }}</h3>
                 <p>
                     {{ __('The Dashboard summarizes DMARC pass/fail volume from ingested aggregate reports over a chosen date range, filterable by organisation and domain. It answers "is mail claiming to be from us passing authentication, and where is it coming from" at a glance, before you drill into individual reports.') }}
@@ -35,7 +35,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="overview" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Overview') }}</h3>
                 <p>
                     {{ __('The Overview page shows one row per organisation: its domains, message volume, DMARC pass rate, the mix of published policies, how many domains need attention, when the last report arrived and open alerts. Organisations with problems are listed first.') }}

@@ -45,7 +45,7 @@ new #[Layout('layouts.app')] class extends Component
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8 space-y-6">
 
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+                <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                     <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">{{ __('GeoLite2 ASN database') }}</h3>
 
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
@@ -91,7 +91,7 @@ new #[Layout('layouts.app')] class extends Component
                         <p class="mt-2">{{ __('Reverse DNS hostnames still resolve without it.') }}</p>
                         @if ($licenseKeyConfigured)
                             <p class="mt-2">{{ __('A license key is configured, so this downloads automatically on the next scheduled run. To fetch it right now, run:') }}</p>
-                            <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded px-3 py-2">php artisan dmarc:update-geoip</code>
+                            <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded-sm px-3 py-2">php artisan dmarc:update-geoip</code>
                         @else
                             <ol class="mt-3 list-decimal list-inside space-y-1">
                                 <li>{{ __('Create a free MaxMind account and generate a license key.') }}</li>
@@ -103,7 +103,7 @@ new #[Layout('layouts.app')] class extends Component
                 @endunless
                 </div>
 
-                <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+                <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                     <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">{{ __('GeoLite2 Country database') }}</h3>
 
                 <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-4 text-sm">
@@ -141,7 +141,7 @@ new #[Layout('layouts.app')] class extends Component
                         <p class="font-medium">{{ __('Country flags on the dashboard are disabled until this file is installed.') }}</p>
                         @if ($licenseKeyConfigured)
                             <p class="mt-2">{{ __('A license key is configured, so this downloads automatically on the next scheduled run. To fetch it right now, run:') }}</p>
-                            <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded px-3 py-2">php artisan dmarc:update-geoip</code>
+                            <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded-sm px-3 py-2">php artisan dmarc:update-geoip</code>
                         @else
                             <ol class="mt-3 list-decimal list-inside space-y-1">
                                 <li>{{ __('Create a free MaxMind account and generate a license key.') }}</li>
@@ -154,7 +154,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                 <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 mb-4">{{ __('Enrichment coverage') }}</h3>
 
                 <dl class="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -179,7 +179,7 @@ new #[Layout('layouts.app')] class extends Component
                 @if ($totalRecords > $enrichedRecords)
                     <div class="mt-6 rounded-md bg-gray-50 dark:bg-gray-700 p-4 text-sm text-gray-600 dark:text-gray-300">
                         {{ __(':count record(s) not yet enriched. New reports enrich automatically in the background; to backfill existing ones, run:', ['count' => number_format($totalRecords - $enrichedRecords)]) }}
-                        <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded px-3 py-2">php artisan dmarc:backfill-enrichment</code>
+                        <code class="block mt-2 font-mono text-xs bg-gray-900 text-gray-100 rounded-sm px-3 py-2">php artisan dmarc:backfill-enrichment</code>
                     </div>
                 @endif
             </div>

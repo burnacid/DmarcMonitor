@@ -93,7 +93,7 @@ new #[Layout('layouts.app')] class extends Component
                     ['label' => __('DMARC pass rate (:days d)', ['days' => $days]), 'value' => $totals['dmarc_pass_pct'] !== null ? $totals['dmarc_pass_pct'].'%' : '—'],
                     ['label' => __('Enforced (p=reject)'), 'value' => number_format($totals['policies']['reject'] ?? 0).' / '.number_format($totals['domains'])],
                 ] as $tile)
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4">
+                    <div class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4">
                         <div class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ $tile['label'] }}</div>
                         <div class="mt-1 text-2xl font-semibold text-gray-900 dark:text-gray-100">{{ $tile['value'] }}</div>
                     </div>
@@ -101,12 +101,12 @@ new #[Layout('layouts.app')] class extends Component
             </div>
 
             <div class="flex flex-wrap items-end gap-4 max-sm:px-4">
-                <div class="flex-1 min-w-[12rem] max-w-sm">
+                <div class="flex-1 min-w-48 max-w-sm">
                     <x-input-label for="overview_search" :value="__('Search')" />
                     <x-text-input wire:model.live.debounce.400ms="search" id="overview_search" type="search" :placeholder="__('Organisation name')" class="mt-1 block w-full text-sm" />
                 </div>
 
-                <div class="inline-flex rounded-md shadow-sm" role="group">
+                <div class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach ([7 => '7d', 30 => '30d', 90 => '90d'] as $value => $label)
                         <button
                             type="button"
@@ -121,12 +121,12 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
 
                 <label class="inline-flex items-center gap-2 pb-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model.live="needsAttention" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model.live="needsAttention" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Only needing attention') }}
                 </label>
 
                 <label class="inline-flex items-center gap-2 pb-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model.live="showInactive" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model.live="showInactive" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Show inactive domains') }}
                 </label>
 
@@ -135,7 +135,7 @@ new #[Layout('layouts.app')] class extends Component
                 @endif
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>

@@ -29,7 +29,7 @@ class GraphFolderResolver
      */
     public function resolve(string $mailbox, string $token, string $folderName): ?string
     {
-        $response = Http::withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/mailFolders", [
+        $response = GraphHttp::retrying()->withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/mailFolders", [
             '$filter' => "displayName eq '".str_replace("'", "''", $folderName)."'",
             '$select' => 'id,displayName',
         ]);
@@ -50,7 +50,7 @@ class GraphFolderResolver
             return null;
         }
 
-        $response = Http::withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/mailFolders/{$wellKnownName}", [
+        $response = GraphHttp::retrying()->withToken($token)->get("https://graph.microsoft.com/v1.0/users/{$mailbox}/mailFolders/{$wellKnownName}", [
             '$select' => 'id',
         ]);
 

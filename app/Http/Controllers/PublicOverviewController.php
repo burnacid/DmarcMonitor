@@ -17,7 +17,8 @@ use Illuminate\View\View;
 /**
  * Read-only overview for wall screens, laid out to fit one screen: problem
  * domains per organisation (all-good organisations collapsed), open alerts
- * and the worst sending sources. Inactive domains are left out entirely.
+ * and the worst sending sources. Inactive domains are left out, apart from
+ * their "new domain discovered" alerts.
  * Open to logged-in users and, without logging in, to allowlisted IPs (see
  * EnsureIpIsAllowed); a plain page rather than Livewire so no update
  * endpoint bypasses that check.
@@ -60,9 +61,15 @@ class PublicOverviewController extends Controller
                 'problem_domains' => $group['domains']->filter(fn (array $row) => $row['issues'] !== [])->values(),
             ]);
 
+        // New-domain alerts always belong to an inactive (auto-created) domain,
+        // so they're let through even though inactive domains are left out.
         $openAlerts = AlertEvent::query()
             ->whereNull('resolved_at')
-            ->whereIn('domain_id', $domainIds);
+            ->where(fn (Builder $query) => $query
+                ->whereIn('domain_id', $domainIds)
+                ->orWhere(fn (Builder $query) => $query
+                    ->whereHas('alertRule', fn (Builder $query) => $query->where('type', 'new_domain_discovered'))
+                    ->whereHas('domain', fn (Builder $query) => $query->when($user, fn (Builder $query) => $query->visibleTo($user)))));
 
         $sourceGroups = $metrics->groupedSourceBreakdown(
             null,

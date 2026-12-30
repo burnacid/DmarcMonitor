@@ -78,7 +78,7 @@ new #[Layout('layouts.app')] class extends Component
 
 <div>
     <div class="space-y-4">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
             <div class="space-y-2">
                 <p class="font-medium text-gray-900 dark:text-gray-100">{{ __('Periods') }}</p>
                 <div class="flex flex-wrap gap-2">
@@ -96,7 +96,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="space-y-2">
                 <p class="font-medium text-gray-900 dark:text-gray-100">{{ __('Default period') }}</p>
-                <span class="inline-flex rounded-md shadow-sm" role="group">
+                <span class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach ($dayRanges as $value)
                         <button type="button" wire:click="setDefaultDays({{ $value }})" @class([
                             'px-3 py-1 text-xs font-medium border first:rounded-l-md last:rounded-r-md -ml-px first:ml-0',
@@ -110,7 +110,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="space-y-2">
                 <p class="font-medium text-gray-900 dark:text-gray-100">{{ __('Low pass rate period') }}</p>
-                <span class="inline-flex rounded-md shadow-sm" role="group">
+                <span class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach (DashboardSetting::PASS_RATE_DAY_RANGES as $value)
                         <button type="button" wire:click="setPassRateDays({{ $value }})" @class([
                             'px-3 py-1 text-xs font-medium border first:rounded-l-md last:rounded-r-md -ml-px first:ml-0',

@@ -149,7 +149,7 @@ new #[Layout('layouts.app')] class extends Component
 
 <div>
     <div class="space-y-4">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-3 text-sm text-gray-600 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-3 text-sm text-gray-600 dark:text-gray-300">
             <p>{{ __('A read-only overview of all organisations, meant for wall screens. While enabled, logged-in users can always open it; without logging in it can only be opened from the IP addresses and ranges listed below. While disabled, nobody can open it.') }}</p>
             <p class="flex flex-wrap items-center gap-2">
                 <span class="font-medium text-gray-900 dark:text-gray-100">{{ __('Status') }}:</span>
@@ -172,7 +172,7 @@ new #[Layout('layouts.app')] class extends Component
             </p>
             <p class="flex flex-wrap items-center gap-2">
                 <span class="font-medium text-gray-900 dark:text-gray-100">{{ __('Default range') }}:</span>
-                <span class="inline-flex rounded-md shadow-sm" role="group">
+                <span class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach ($dayRanges as $value)
                         <button type="button" wire:click="setDefaultDays({{ $value }})" @class([
                             'px-3 py-1 text-xs font-medium border first:rounded-l-md last:rounded-r-md -ml-px first:ml-0',
@@ -185,7 +185,7 @@ new #[Layout('layouts.app')] class extends Component
             </p>
             <p class="flex flex-wrap items-center gap-2">
                 <span class="font-medium text-gray-900 dark:text-gray-100">{{ __('Enforced tile counts') }}:</span>
-                <span class="inline-flex rounded-md shadow-sm" role="group">
+                <span class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach ($enforcedPolicyOptions as $value => $label)
                         <button type="button" wire:click="setEnforcedPolicy('{{ $value }}')" @class([
                             'px-3 py-1 text-xs font-medium border first:rounded-l-md last:rounded-r-md -ml-px first:ml-0',
@@ -221,7 +221,7 @@ new #[Layout('layouts.app')] class extends Component
             <x-primary-button wire:click="create">{{ __('Add address') }}</x-primary-button>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead class="bg-gray-50 dark:bg-gray-700">
                     <tr>

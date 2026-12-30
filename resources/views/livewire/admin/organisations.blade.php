@@ -177,7 +177,7 @@ new #[Layout('layouts.app')] class extends Component
     <div class="py-8">
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8">
             <div class="flex flex-wrap items-end gap-4 mb-4">
-                <div class="flex-1 min-w-[12rem] max-w-sm">
+                <div class="flex-1 min-w-48 max-w-sm">
                     <x-input-label for="organisation_search" :value="__('Search')" />
                     <x-text-input wire:model.live.debounce.400ms="search" id="organisation_search" type="search" :placeholder="__('Name or notes')" class="mt-1 block w-full text-sm" />
                 </div>
@@ -189,7 +189,7 @@ new #[Layout('layouts.app')] class extends Component
                 @endunless
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -245,7 +245,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-6">
                 <x-input-label for="notes" :value="__('Notes')" />
-                <textarea wire:model="notes" id="notes" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
+                <textarea wire:model="notes" id="notes" rows="3" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs"></textarea>
                 <x-input-error :messages="$errors->get('notes')" class="mt-2" />
             </div>
 
@@ -264,7 +264,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-4">
                 <x-input-label for="report_domain" :value="__('Domain')" />
-                <select wire:model.live="reportDomainId" id="report_domain" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                <select wire:model.live="reportDomainId" id="report_domain" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                     <option value="">{{ __('All domains') }}</option>
                     @foreach ($reportDomains as $reportDomain)
                         <option value="{{ $reportDomain->id }}">{{ $reportDomain->fqdn }}</option>
@@ -287,7 +287,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-4">
                 <x-input-label for="report_month" :value="__('Or pick a month')" />
-                <input wire:model.live="reportMonthInput" id="report_month" type="month" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm" />
+                <input wire:model.live="reportMonthInput" id="report_month" type="month" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm" />
             </div>
 
             <div class="mt-4 flex gap-3">
@@ -306,7 +306,7 @@ new #[Layout('layouts.app')] class extends Component
                 <a
                     href="{{ $reportOrganisationId ? route('organisations.report-pdf', ['organisation' => $reportOrganisationId, 'domain' => $reportDomainId ?: null, 'from' => $reportFrom, 'to' => $reportTo]) : '#' }}"
                     target="_blank"
-                    class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700"
+                    class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-500 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-xs hover:bg-gray-50 dark:hover:bg-gray-700"
                 >{{ __('Technical PDF') }}</a>
                 <a
                     href="{{ $reportOrganisationId ? route('organisations.management-report-pdf', ['organisation' => $reportOrganisationId, 'domain' => $reportDomainId ?: null, 'from' => $reportFrom, 'to' => $reportTo]) : '#' }}"

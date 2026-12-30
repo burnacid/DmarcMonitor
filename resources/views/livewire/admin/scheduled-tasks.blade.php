@@ -58,12 +58,12 @@ new #[Layout('layouts.app')] class extends Component
     <div class="py-8" wire:poll.5s>
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8">
             @if ($message)
-                <div class="mb-4 rounded-md bg-white dark:bg-gray-800 shadow-sm p-4 text-sm text-green-700 dark:text-green-400">
+                <div class="mb-4 rounded-md bg-white dark:bg-gray-800 shadow-xs p-4 text-sm text-green-700 dark:text-green-400">
                     {{ $message }}
                 </div>
             @endif
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>

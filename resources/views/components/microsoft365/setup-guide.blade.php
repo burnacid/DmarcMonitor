@@ -5,7 +5,7 @@
     'examplePolicyMailbox',
 ])
 
-<details {{ $attributes->merge(['class' => 'mb-6 bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4 text-sm text-gray-700 dark:text-gray-300']) }}>
+<details {{ $attributes->merge(['class' => 'mb-6 bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4 text-sm text-gray-700 dark:text-gray-300']) }}>
     <summary class="cursor-pointer font-medium text-gray-900 dark:text-gray-100">{{ __('How to set up Microsoft 365 for :purpose', ['purpose' => $purpose]) }}</summary>
 
     <h3 class="mt-4 font-medium text-gray-900 dark:text-gray-100">{{ __('Connect with Microsoft (recommended)') }}</h3>
@@ -29,6 +29,6 @@
 
     <p class="mt-3 text-xs text-gray-400 dark:text-gray-500">
         {{ __('Recommended either way: the app permission covers every mailbox in the tenant. Restrict it to only this mailbox with an Exchange Online application access policy (use the app\'s Application ID):') }}
-        <code class="block mt-1 p-2 rounded bg-gray-100 dark:bg-gray-900 overflow-x-auto">New-ApplicationAccessPolicy -AppId "&lt;client-id&gt;" -PolicyScopeGroupId "{{ $examplePolicyMailbox }}" -AccessRight RestrictAccess -Description "DMARC monitor"</code>
+        <code class="block mt-1 p-2 rounded-sm bg-gray-100 dark:bg-gray-900 overflow-x-auto">New-ApplicationAccessPolicy -AppId "&lt;client-id&gt;" -PolicyScopeGroupId "{{ $examplePolicyMailbox }}" -AccessRight RestrictAccess -Description "DMARC monitor"</code>
     </p>
 </details>

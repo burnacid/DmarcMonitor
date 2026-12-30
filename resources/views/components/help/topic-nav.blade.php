@@ -12,7 +12,7 @@
     ];
 @endphp
 
-<div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+<div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
     <h3 class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400 mb-3">{{ __('Other help topics') }}</h3>
     <ul class="space-y-1.5 text-sm">
         @foreach ($topics as $slug => $label)

@@ -56,7 +56,7 @@ new class extends Component
     <form wire:submit="updateDashboardPreferences" class="mt-6 space-y-6">
         <div>
             <x-input-label for="dashboard_default_days" :value="__('Default period')" />
-            <select wire:model="defaultDays" id="dashboard_default_days" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+            <select wire:model="defaultDays" id="dashboard_default_days" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs">
                 <option value="">{{ __('Site default (:days days)', ['days' => $siteDefaultDays]) }}</option>
                 @foreach ($dayRanges as $value)
                     <option value="{{ $value }}">{{ __(':days days', ['days' => $value]) }}</option>

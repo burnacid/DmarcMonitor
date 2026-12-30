@@ -10,7 +10,6 @@ use App\Models\ExpectedSource;
 use App\Models\Organisation;
 use App\Models\User;
 use App\Support\ExpectedSourceMatch;
-use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Queue;
 use Livewire\Volt\Volt;
@@ -121,8 +120,7 @@ class ExpectedSourcesAdminTest extends TestCase
             ->assertHasErrors(['organisation_id']);
 
         $this->assertDatabaseCount('expected_sources', 1);
-        $this->expectException(ModelNotFoundException::class);
-        Volt::actingAs($editor)->test('admin.expected-sources')->call('edit', $hidden->id);
+        Volt::actingAs($editor)->test('admin.expected-sources')->call('edit', $hidden->id)->assertNotFound();
     }
 
     public function test_the_form_is_prefilled_from_the_address(): void

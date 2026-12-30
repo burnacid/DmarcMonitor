@@ -136,7 +136,7 @@ new #[Layout('layouts.app')] class extends Component
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8 space-y-6">
             <a href="{{ route('reports.index') }}" wire:navigate class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">&larr; {{ __('Back to reports') }}</a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                 <dl class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 text-sm">
                     <div>
                         <dt class="text-gray-500 dark:text-gray-400">{{ __('Domain') }}</dt>
@@ -184,21 +184,21 @@ new #[Layout('layouts.app')] class extends Component
 
                 @if ($showRawXml)
                     @if ($this->rawXml !== null)
-                        <pre class="mt-4 max-h-[32rem] overflow-auto whitespace-pre rounded-md bg-gray-50 dark:bg-gray-900/50 p-4 text-xs font-mono text-gray-700 dark:text-gray-300">{{ \App\Support\AggregateReportXml::pretty($this->rawXml) }}</pre>
+                        <pre class="mt-4 max-h-128 overflow-auto whitespace-pre rounded-md bg-gray-50 dark:bg-gray-900/50 p-4 text-xs font-mono text-gray-700 dark:text-gray-300">{{ \App\Support\AggregateReportXml::pretty($this->rawXml) }}</pre>
                     @else
                         <p class="mt-4 text-sm text-gray-400 dark:text-gray-500">{{ __('The raw XML file for this report is no longer available.') }}</p>
                     @endif
                 @endif
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-hidden shadow-xs sm:rounded-lg">
                 <div class="flex flex-wrap items-end justify-between gap-3 px-6 pt-4">
                     <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Records') }}</h3>
 
                     <div class="flex flex-wrap items-end gap-3">
                         <div>
                             <x-input-label for="spf_result" :value="__('SPF')" />
-                            <select wire:model.live="spf_result" id="spf_result" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                            <select wire:model.live="spf_result" id="spf_result" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                                 <option value="">{{ __('Any') }}</option>
                                 <option value="pass">{{ __('Pass') }}</option>
                                 <option value="fail">{{ __('Fail') }}</option>
@@ -207,7 +207,7 @@ new #[Layout('layouts.app')] class extends Component
 
                         <div>
                             <x-input-label for="dkim_result" :value="__('DKIM')" />
-                            <select wire:model.live="dkim_result" id="dkim_result" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                            <select wire:model.live="dkim_result" id="dkim_result" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                                 <option value="">{{ __('Any') }}</option>
                                 <option value="pass">{{ __('Pass') }}</option>
                                 <option value="fail">{{ __('Fail') }}</option>
@@ -216,7 +216,7 @@ new #[Layout('layouts.app')] class extends Component
 
                         <div>
                             <x-input-label for="disposition" :value="__('Disposition')" />
-                            <select wire:model.live="disposition" id="disposition" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                            <select wire:model.live="disposition" id="disposition" class="mt-1 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                                 <option value="">{{ __('Any') }}</option>
                                 <option value="none">{{ __('None') }}</option>
                                 <option value="quarantine">{{ __('Quarantine') }}</option>
@@ -308,7 +308,7 @@ new #[Layout('layouts.app')] class extends Component
                                     <tr wire:key="record-{{ $record->id }}-raw" class="max-md:block">
                                         <td colspan="8" class="bg-gray-50 dark:bg-gray-900/50 px-6 py-4 max-md:block max-md:px-3 max-md:py-3 max-md:rounded-lg max-md:border max-md:border-gray-200 dark:max-md:border-gray-700 max-md:-mt-2">
                                             @if ($rawRecordXml !== null)
-                                                <pre class="max-h-[32rem] overflow-auto whitespace-pre text-xs font-mono text-gray-700 dark:text-gray-300">{{ $rawRecordXml }}</pre>
+                                                <pre class="max-h-128 overflow-auto whitespace-pre text-xs font-mono text-gray-700 dark:text-gray-300">{{ $rawRecordXml }}</pre>
                                             @elseif ($this->rawXml === null)
                                                 <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('Raw XML not stored for this report.') }}</p>
                                             @else
