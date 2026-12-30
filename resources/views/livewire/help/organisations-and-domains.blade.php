@@ -19,7 +19,7 @@ new #[Layout('layouts.app')] class extends Component
                 &larr; {{ __('Back to Help') }}
             </a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="organisations" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Organisations') }}</h3>
                 <p>
                     {{ __('An Organisation is a grouping of domains — typically a client or business unit — used to keep reporting, users and settings separated when this app monitors domains for more than one party. Every domain belongs to exactly one organisation, or none ("Unassigned").') }}
@@ -29,7 +29,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="domains" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Domains') }}</h3>
                 <p>{{ __('A Domain is what this app actually monitors. Adding one starts DMARC/SPF/DKIM authentication tracking and lets incoming aggregate and forensic reports for that domain be matched up and shown in Reports.') }}</p>
                 <ul class="list-disc list-inside space-y-1">
@@ -52,7 +52,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="needs-attention" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Needs attention') }}</h3>
                 <p>{{ __('Active domains are flagged under their name on the Domains and Overview pages when something needs looking at:') }}</p>
                 <ul class="list-disc list-inside space-y-1">

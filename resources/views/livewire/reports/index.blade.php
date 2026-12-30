@@ -299,8 +299,8 @@ new #[Layout('layouts.app')] class extends Component
             <x-tabs :tabs="['reports' => __('Reports'), 'records' => __('Records')]" :active="$view" />
 
             @php
-                $selectClasses = 'mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm';
-                $toolbarButton = 'inline-flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-200 uppercase tracking-widest shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700';
+                $selectClasses = 'mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm';
+                $toolbarButton = 'inline-flex items-center gap-1.5 px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-200 uppercase tracking-widest shadow-xs hover:bg-gray-50 dark:hover:bg-gray-700';
                 $columnLabels = [
                     'report' => __('Report'),
                     'source' => __('Source'),
@@ -310,9 +310,9 @@ new #[Layout('layouts.app')] class extends Component
                     'authentication' => __('Authentication'),
                 ];
             @endphp
-            <div x-data="{ filtersOpen: false }" class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg">
+            <div x-data="{ filtersOpen: false }" class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg">
                 <div class="flex flex-wrap items-center gap-3 p-4">
-                    <div class="relative flex-1 min-w-[14rem]">
+                    <div class="relative flex-1 min-w-56">
                         <label for="search" class="sr-only">{{ __('Search') }}</label>
                         <svg class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 10.5a6.5 6.5 0 11-13 0 6.5 6.5 0 0113 0z" /></svg>
                         <x-text-input
@@ -342,13 +342,13 @@ new #[Layout('layouts.app')] class extends Component
                             <div x-show="open" x-transition style="display: none;" class="absolute right-0 z-50 mt-2 w-56 rounded-md bg-white dark:bg-gray-700 shadow-lg ring-1 ring-black ring-opacity-5 p-2 space-y-1">
                                 @foreach (\App\Models\User::REPORT_RECORD_COLUMNS as $column)
                                     @php $isShown = in_array($column, $visibleColumns, true); @endphp
-                                    <label wire:key="column-{{ $column }}" class="flex items-center gap-2 rounded px-2 py-1 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer">
-                                        <input type="checkbox" wire:click="toggleColumn('{{ $column }}')" @checked($isShown) @disabled($isShown && count($visibleColumns) === 1) class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                                    <label wire:key="column-{{ $column }}" class="flex items-center gap-2 rounded-sm px-2 py-1 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-600 cursor-pointer">
+                                        <input type="checkbox" wire:click="toggleColumn('{{ $column }}')" @checked($isShown) @disabled($isShown && count($visibleColumns) === 1) class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                                         {{ $columnLabels[$column] }}
                                     </label>
                                 @endforeach
                                 <div class="border-t border-gray-200 dark:border-gray-600 pt-1">
-                                    <button type="button" wire:click="resetColumns" class="w-full rounded px-2 py-1 text-left text-xs text-indigo-600 dark:text-indigo-300 hover:bg-gray-100 dark:hover:bg-gray-600">{{ __('Reset to default') }}</button>
+                                    <button type="button" wire:click="resetColumns" class="w-full rounded-sm px-2 py-1 text-left text-xs text-indigo-600 dark:text-indigo-300 hover:bg-gray-100 dark:hover:bg-gray-600">{{ __('Reset to default') }}</button>
                                 </div>
                             </div>
                         </div>
@@ -417,7 +417,7 @@ new #[Layout('layouts.app')] class extends Component
 
                     @if ($view === 'records')
                         <label class="mt-4 inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300" title="{{ __('Leave out records that match a source marked as expected under Settings > Expected Sources.') }}">
-                            <input wire:model.live="hideExpected" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                            <input wire:model.live="hideExpected" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                             {{ __('Hide expected sources') }}
                         </label>
                     @endif
@@ -439,7 +439,7 @@ new #[Layout('layouts.app')] class extends Component
             </div>
 
             @if ($view === 'reports')
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -487,7 +487,7 @@ new #[Layout('layouts.app')] class extends Component
                         .($detail ? " ({$detail})" : '')
                         .($result ? " · {$result}" : '');
                 @endphp
-                <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+                <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                     @php $shows = fn (string $column) => in_array($column, $visibleColumns, true); @endphp
                     <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                         <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">

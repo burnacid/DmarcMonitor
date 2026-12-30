@@ -189,7 +189,7 @@ new class extends Component
                 <p class="text-sm text-gray-600 dark:text-gray-400">
                     {{ __('Scan this with your authenticator app, or enter the key manually:') }}
                 </p>
-                <code class="block text-xs bg-gray-100 dark:bg-gray-900 rounded px-2 py-1 break-all text-gray-700 dark:text-gray-300">{{ $manualSetupKey }}</code>
+                <code class="block text-xs bg-gray-100 dark:bg-gray-900 rounded-sm px-2 py-1 break-all text-gray-700 dark:text-gray-300">{{ $manualSetupKey }}</code>
 
                 <form wire:submit="confirmTwoFactorAuthentication" class="flex items-end gap-3">
                     <div>

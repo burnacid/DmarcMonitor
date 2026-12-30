@@ -89,7 +89,7 @@ new #[Layout('layouts.app')] class extends Component
 
 <div>
     <div class="space-y-4">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 text-sm text-gray-600 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 text-sm text-gray-600 dark:text-gray-300">
             {{ __('The services offered under "Add a service" in the SPF editor. A preset adds one or more mechanisms, separated by spaces, for example include:_spf.example.com or ip4:192.0.2.0/24 include:mail.example.net. Allowed: :mechanisms.', ['mechanisms' => implode(', ', SpfRecord::ADDABLE_MECHANISMS)]) }}
         </div>
 
@@ -97,7 +97,7 @@ new #[Layout('layouts.app')] class extends Component
             <x-primary-button wire:click="create">{{ __('Add preset') }}</x-primary-button>
         </div>
 
-        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
                 <thead class="bg-gray-50 dark:bg-gray-700">
                     <tr>

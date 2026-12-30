@@ -186,7 +186,7 @@ new #[Layout('layouts.app')] class extends Component
                 <x-primary-button wire:click="create">{{ __('New Alert Rule') }}</x-primary-button>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -243,7 +243,7 @@ new #[Layout('layouts.app')] class extends Component
             <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                     <x-input-label for="type" :value="__('Type')" />
-                    <select wire:model.live="type" id="type" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <select wire:model.live="type" id="type" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs">
                         <option value="pass_rate_drop">{{ __('DMARC pass rate drop') }}</option>
                         <option value="spf_fail_spike">{{ __('SPF fail spike') }}</option>
                         <option value="dkim_fail_spike">{{ __('DKIM fail spike') }}</option>
@@ -291,15 +291,15 @@ new #[Layout('layouts.app')] class extends Component
                     <x-input-label :value="__('Channels')" />
                     <div class="mt-1 flex items-center gap-6">
                         <div class="flex items-center">
-                            <input wire:model.live="channels" value="email" id="channel_email" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                            <input wire:model.live="channels" value="email" id="channel_email" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                             <label for="channel_email" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Email') }}</label>
                         </div>
                         <div class="flex items-center">
-                            <input wire:model.live="channels" value="webhook" id="channel_webhook" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                            <input wire:model.live="channels" value="webhook" id="channel_webhook" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                             <label for="channel_webhook" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Webhook') }}</label>
                         </div>
                         <div class="flex items-center">
-                            <input wire:model.live="channels" value="in_app" id="channel_in_app" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                            <input wire:model.live="channels" value="in_app" id="channel_in_app" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                             <label for="channel_in_app" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('In-app only') }}</label>
                         </div>
                     </div>
@@ -310,7 +310,7 @@ new #[Layout('layouts.app')] class extends Component
                 @if (in_array('email', $channels))
                     <div class="sm:col-span-2">
                         <x-input-label for="notify_emails" :value="__('Notify emails')" />
-                        <textarea wire:model="notify_emails" id="notify_emails" rows="2" placeholder="ops@example.com, security@example.com" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
+                        <textarea wire:model="notify_emails" id="notify_emails" rows="2" placeholder="ops@example.com, security@example.com" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs"></textarea>
                         <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ __('Comma or newline separated.') }}</p>
                         <x-input-error :messages="$errors->get('notify_emails')" class="mt-2" />
                     </div>
@@ -325,7 +325,7 @@ new #[Layout('layouts.app')] class extends Component
                 @endif
 
                 <div class="flex items-center">
-                    <input wire:model="is_active" id="is_active" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="is_active" id="is_active" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     <label for="is_active" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Active') }}</label>
                 </div>
             </div>

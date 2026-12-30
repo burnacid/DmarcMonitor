@@ -254,7 +254,7 @@ new #[Layout('layouts.app')] class extends Component
                 <x-primary-button wire:click="create">{{ __('New Expected Source') }}</x-primary-button>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -344,7 +344,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <div>
                     <x-input-label for="match_type" :value="__('Match on')" />
-                    <select wire:model.live="match_type" id="match_type" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <select wire:model.live="match_type" id="match_type" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs">
                         @foreach ($matchTypes as $matchType)
                             <option value="{{ $matchType->value }}">{{ __($matchType->label()) }}</option>
                         @endforeach
@@ -389,28 +389,28 @@ new #[Layout('layouts.app')] class extends Component
 
                 <div class="sm:col-span-2">
                     <x-input-label for="note" :value="__('Note')" />
-                    <textarea wire:model="note" id="note" rows="2" placeholder="{{ __('Why this source is expected, and what would fix it.') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm"></textarea>
+                    <textarea wire:model="note" id="note" rows="2" placeholder="{{ __('Why this source is expected, and what would fix it.') }}" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs"></textarea>
                     <x-input-error :messages="$errors->get('note')" class="mt-2" />
                 </div>
 
                 <div class="sm:col-span-2 space-y-2">
                     <div class="flex items-center">
-                        <input wire:model="null_sender_only" id="null_sender_only" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="null_sender_only" id="null_sender_only" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="null_sender_only" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Only null sender messages (bounces and notifications with an empty envelope sender)') }}</label>
                     </div>
                     <div class="flex items-center">
-                        <input wire:model="exclude_from_alerts" id="exclude_from_alerts" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="exclude_from_alerts" id="exclude_from_alerts" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="exclude_from_alerts" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Leave out of alerts (pass rate drop, SPF/DKIM fail spike, new sending source)') }}</label>
                     </div>
                     <div class="flex items-start">
-                        <input wire:model="hide_from_dashboard" id="hide_from_dashboard" type="checkbox" class="mt-0.5 rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="hide_from_dashboard" id="hide_from_dashboard" type="checkbox" class="mt-0.5 rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="hide_from_dashboard" class="ml-2 text-sm text-gray-700 dark:text-gray-300">
                             {{ __('Hide from the dashboard and DMARC scores') }}
                             <span class="block text-xs text-gray-400 dark:text-gray-500">{{ __('Leaves these messages out of the dashboard, its CSV export, the pass rates on the Domains and Overview pages, the wallboard and the PDF reports. They stay visible on the Reports pages.') }}</span>
                         </label>
                     </div>
                     <div class="flex items-center">
-                        <input wire:model="is_active" id="is_active" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="is_active" id="is_active" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="is_active" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Active') }}</label>
                     </div>
                 </div>

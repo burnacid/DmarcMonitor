@@ -366,7 +366,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
 
                 <x-searchable-select wire:model.live="domainId" wire:key="domain-filter-{{ $organisationId ?? 'all' }}" :options="$domains->pluck('fqdn', 'id')" :placeholder="__('All domains')" />
 
-                <div class="inline-flex rounded-md shadow-sm" role="group">
+                <div class="inline-flex rounded-md shadow-xs" role="group">
                     @foreach ($dayRanges as $value)
                         <button
                             type="button"
@@ -387,7 +387,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
             </div>
 
             @if (! $hasAnyReports)
-                <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-8 text-center">
+                <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-8 text-center">
                     <p class="text-gray-600 dark:text-gray-300">{{ __('No DMARC reports have been collected yet.') }}</p>
                     <p class="mt-2 text-sm text-gray-400 dark:text-gray-500">
                         {{ __('Configure an IMAP account to start collecting aggregate reports.') }}
@@ -424,14 +424,14 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
 
                 {{-- Stat tiles --}}
                 <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4">
+                    <div class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4">
                         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ __('Messages') }}</div>
                         <div class="mt-1 text-2xl font-semibold text-gray-900 dark:text-gray-100 tabular-nums">{{ number_format($summary['total']) }}</div>
                     </div>
 
                     @foreach ([['label' => 'DMARC Pass', 'key' => 'dmarc_pass_pct'], ['label' => 'SPF Pass', 'key' => 'spf_pass_pct'], ['label' => 'DKIM Pass', 'key' => 'dkim_pass_pct']] as $tile)
                         @php($status = $this->statusFor($summary[$tile['key']]))
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4">
+                        <div class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4">
                             <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ __($tile['label']) }}</div>
                             <div @class([
                                 'mt-1 text-2xl font-semibold tabular-nums',
@@ -442,7 +442,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                         </div>
                     @endforeach
 
-                    <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4">
+                    <div class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4">
                         <div class="text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider">{{ __('Sending Sources') }}</div>
                         <div class="mt-1 text-2xl font-semibold text-gray-900 dark:text-gray-100 tabular-nums">{{ number_format($summary['distinct_sources']) }}</div>
                     </div>
@@ -453,7 +453,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                     wire:ignore
                     x-data="dmarcTrendChart(@js($trend))"
                     x-init="init($el.querySelector('canvas'))"
-                    class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4"
+                    class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4"
                 >
                     <div class="flex items-baseline justify-between mb-3">
                         <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Pass rate over time') }}</h3>
@@ -470,7 +470,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                         wire:ignore
                         x-data="dmarcFailureChart(@js($failureBreakdown), @js($failureCategory))"
                         x-init="init($el.querySelector('canvas'))"
-                        class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4"
+                        class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4"
                     >
                         <div class="flex items-baseline justify-between mb-3">
                             <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('Why DMARC fails') }}</h3>
@@ -482,7 +482,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                         </div>
                     </div>
 
-                    <div class="lg:col-span-2 bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+                    <div class="lg:col-span-2 bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                         <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300 px-6 pt-4">{{ __('Top failing sources') }}</h3>
                         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 mt-2 max-md:block max-md:mt-4">
                             <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
@@ -533,7 +533,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                 </div>
 
                 {{-- Source breakdown --}}
-                <div id="sending-sources" class="relative bg-white dark:bg-gray-800 overflow-hidden shadow-sm sm:rounded-lg">
+                <div id="sending-sources" class="relative bg-white dark:bg-gray-800 overflow-hidden shadow-xs sm:rounded-lg">
                     <div
                         wire:loading.delay
                         wire:target="sort, gotoPage, nextPage, previousPage"
@@ -541,7 +541,7 @@ new #[Layout('layouts.app')] #[Lazy] class extends Component
                         role="status"
                     >
                         <div class="flex h-full w-full items-center justify-center">
-                            <span class="inline-flex items-center gap-2 rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-500 dark:text-gray-300 shadow">
+                            <span class="inline-flex items-center gap-2 rounded-md bg-white dark:bg-gray-700 px-3 py-2 text-sm text-gray-500 dark:text-gray-300 shadow-sm">
                                 <x-spinner class="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
                                 <span wire:loading.delay wire:target="sort">{{ __('Sorting…') }}</span>
                                 <span wire:loading.delay wire:target="gotoPage, nextPage, previousPage">{{ __('Loading…') }}</span>

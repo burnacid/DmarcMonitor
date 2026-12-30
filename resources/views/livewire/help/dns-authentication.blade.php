@@ -19,7 +19,7 @@ new #[Layout('layouts.app')] class extends Component
                 &larr; {{ __('Back to Help') }}
             </a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="what-these-mechanisms-do" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('What these mechanisms do') }}</h3>
                 <p>
                     {{ __('SPF, DKIM and DMARC exist to stop other people from sending email that pretends to come from your domain. Mailbox providers check them on every message and use the result to decide whether to deliver it, flag it as spam, or reject it.') }}
@@ -41,7 +41,7 @@ new #[Layout('layouts.app')] class extends Component
                 </dl>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="status-badges" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Status badges on the Domains page') }}</h3>
                 <p>{{ __('Each domain shows a status badge for DMARC, SPF and DKIM, based on the most recent DNS check (use the "Recheck" button to refresh it):') }}</p>
                 <ul class="space-y-2">
@@ -77,14 +77,14 @@ new #[Layout('layouts.app')] class extends Component
                 <p>{{ __('When a DNS check finds that the DMARC or SPF record has changed or been removed, the old record is kept. Expand a domain and open "Previous records" under the current one to see them, each with the date it was replaced. They are deleted after the data retention period (DATA_RETENTION_DAYS).') }}</p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="spf-editor" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('The SPF editor') }}</h3>
                 <p>{{ __('Expand a domain and click "SPF editor" (or "Fix lookups" when the record needs too many) to build or change its SPF record. Each term shows how many DNS lookups it costs, including the includes nested inside it, and the total is checked against the limit of :max as you type.', ['max' => \App\Services\Dns\DomainAuthenticationChecker::SPF_MAX_LOOKUPS]) }}</p>
                 <p>{{ __('Add terms one at a time (include, ip4, ip6, a, mx or exists), or click a service under "Add a service" to add the mechanisms it needs. Admins manage those services under Settings > SPF Presets.') }}</p>
                 <p>{{ __('Suggestions offer a complete replacement record: removing duplicate, broken or ptr terms, removing includes that none of the source IPs in the last 90 days of aggregate reports belongs to, and flattening includes into the ip4/ip6 ranges they resolve to now. Flattened ranges are a snapshot: providers change their addresses, so recheck a flattened record regularly. Nothing is changed in DNS; copy the record and publish it yourself.') }}</p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="dkim-selectors" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('DKIM selectors, and the "Configured" badge') }}</h3>
                 <p>
                     {{ __('Because a DKIM key lives at selector._domainkey.yourdomain.com, you first need to know which selector name to look up. Expand a domain on the Domains page to see a "Selectors seen in reports" list — every selector name that has actually shown up in aggregate reports for that domain, with pass/fail counts and when it was last seen.') }}
@@ -103,7 +103,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="moving-to-enforcement" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Moving to enforcement') }}</h3>
                 <p>
                     {{ __('A DMARC policy of p=none only monitors: spoofed mail is still delivered. The goal is p=reject, reached in steps (none → quarantine → reject, optionally raising pct along the way) so legitimate senders that aren\'t set up yet are found before their mail is blocked.') }}

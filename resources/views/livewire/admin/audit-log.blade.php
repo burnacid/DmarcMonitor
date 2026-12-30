@@ -79,7 +79,7 @@ new #[Layout('layouts.app')] class extends Component
             <div class="flex flex-wrap items-end gap-3 mb-4">
                 <div>
                     <x-input-label for="category" :value="__('Category')" />
-                    <select wire:model.live="category" id="category" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="category" id="category" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="all">{{ __('All') }}</option>
                         <option value="admin">{{ __('Admin changes') }}</option>
                         <option value="auth">{{ __('Authentication') }}</option>
@@ -90,7 +90,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <div>
                     <x-input-label for="userId" :value="__('User')" />
-                    <select wire:model.live="userId" id="userId" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm">
+                    <select wire:model.live="userId" id="userId" class="mt-1 block border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm">
                         <option value="all">{{ __('All') }}</option>
                         @foreach ($users as $user)
                             <option value="{{ $user->id }}">{{ $user->name }}</option>
@@ -109,7 +109,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>

@@ -22,13 +22,13 @@
     </head>
     <body class="font-sans antialiased">
         @php
-            $panel = 'bg-white dark:bg-gray-800 shadow-sm rounded-lg flex flex-col lg:min-h-0 lg:overflow-hidden';
+            $panel = 'bg-white dark:bg-gray-800 shadow-xs rounded-lg flex flex-col lg:min-h-0 lg:overflow-hidden';
             $panelTitle = 'px-4 py-3 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between text-sm font-semibold text-gray-700 dark:text-gray-200';
             $panelFooter = 'px-4 py-2 border-t border-gray-200 dark:border-gray-700 text-xs text-gray-500 dark:text-gray-400';
         @endphp
 
         <div class="min-h-screen lg:h-screen flex flex-col bg-gray-100 dark:bg-gray-900 lg:overflow-hidden">
-            <header class="bg-white dark:bg-gray-800 shadow shrink-0">
+            <header class="bg-white dark:bg-gray-800 shadow-sm shrink-0">
                 <div class="px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
                     <div class="flex items-center gap-3">
                         @if ($logo)
@@ -40,7 +40,7 @@
                     </div>
 
                     <div class="flex items-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-                        <div class="inline-flex rounded-md shadow-sm" role="group">
+                        <div class="inline-flex rounded-md shadow-xs" role="group">
                             @foreach ($dayRanges as $value)
                                 <a href="{{ route('public.overview', ['days' => $value]) }}" @class([
                                     'px-3 py-1.5 text-sm font-medium border first:rounded-l-md last:rounded-r-md -ml-px first:ml-0',
@@ -55,7 +55,7 @@
                             id="theme-toggle"
                             title="{{ __('Toggle dark mode') }}"
                             aria-label="{{ __('Toggle dark mode') }}"
-                            class="p-2 rounded-md text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none transition ease-in-out duration-150"
+                            class="p-2 rounded-md text-gray-400 dark:text-gray-300 hover:text-gray-500 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-hidden transition ease-in-out duration-150"
                         >
                             <svg class="h-5 w-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -81,7 +81,7 @@
                         }, 'value' => number_format($enforcedCount).' / '.number_format($totals['domains']), 'alert' => false],
                         ['label' => __('Open alerts'), 'value' => number_format($alertCount), 'alert' => $alertCount > 0],
                     ] as $tile)
-                        <div class="bg-white dark:bg-gray-800 shadow-sm rounded-lg p-4">
+                        <div class="bg-white dark:bg-gray-800 shadow-xs rounded-lg p-4">
                             <div class="text-xs font-medium uppercase tracking-wider text-gray-500 dark:text-gray-400">{{ $tile['label'] }}</div>
                             <div @class([
                                 'mt-1 text-2xl font-semibold',
@@ -110,7 +110,7 @@
                                         @foreach ($group['problem_domains'] as $row)
                                             <li class="flex items-center gap-2 text-xs pl-3">
                                                 <span class="text-gray-700 dark:text-gray-300 truncate">{{ $row['domain']->fqdn }}</span>
-                                                <x-pass-badge :status="$row['pass_status']" class="shrink-0 !text-[10px] !px-1.5">{{ $row['total'] > 0 ? $row['dmarc_pass_pct'].'%' : __('No data') }}</x-pass-badge>
+                                                <x-pass-badge :status="$row['pass_status']" class="shrink-0 text-[10px]! px-1.5!">{{ $row['total'] > 0 ? $row['dmarc_pass_pct'].'%' : __('No data') }}</x-pass-badge>
                                                 <span class="flex flex-wrap gap-1 ml-auto justify-end">
                                                     @foreach ($row['issues'] as $issue)
                                                         <span class="inline-flex items-center rounded-full bg-red-50 dark:bg-red-900/40 px-1.5 py-0.5 text-[10px] font-medium text-red-700 dark:text-red-300 whitespace-nowrap">{{ \App\Services\Analytics\DomainHealthService::issueLabel($issue) }}</span>

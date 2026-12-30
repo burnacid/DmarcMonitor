@@ -19,7 +19,7 @@ new #[Layout('layouts.app')] class extends Component
                 &larr; {{ __('Back to Help') }}
             </a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="how-reports-get-in" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('How reports get in') }}</h3>
                 <p>
                     {{ __('Mailbox providers email DMARC aggregate (and sometimes forensic) reports as attachments to the address published in your DMARC record\'s rua/ruf tags. The app can pick that mail up in three ways: it periodically logs into a mailbox you configure, it imports mail files (.eml / .msg) dropped in a local folder, or it accepts the mail directly over SMTP from a relay you control. Whichever way a message arrives, its report attachments are parsed and the message is filed away.') }}
@@ -31,7 +31,7 @@ new #[Layout('layouts.app')] class extends Component
                 </ul>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="common-settings" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Common settings') }}</h3>
                 <ul class="list-disc list-inside space-y-1">
                     <li>{{ __('Inbox / Processed / Failed folders — where messages are read from, and where they\'re moved to once handled: Processed on success, Failed if the report couldn\'t be parsed.') }}</li>
@@ -47,7 +47,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="connect-with-microsoft" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Connect with Microsoft') }}</h3>
                 <p>
                     {{ __('The quickest way to add a Microsoft 365 mailbox or sending account. A tenant admin clicks "Connect with Microsoft", signs in and accepts the permissions; the tenant ID is then filled in and only the mailbox address is left to enter. Shared mailboxes work, and the admin who signs in does not need a mailbox of their own.') }}
@@ -60,7 +60,7 @@ new #[Layout('layouts.app')] class extends Component
                 </ul>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="local-files-and-smtp" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Local files and SMTP listener') }}</h3>
                 <p>
                     {{ __('These are configured on the server (environment settings and console commands), not on a page in this app, so they are for whoever runs the installation.') }}
@@ -77,7 +77,7 @@ new #[Layout('layouts.app')] class extends Component
                 </p>
             </div>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4 text-sm text-gray-600 dark:text-gray-300">
                 <h3 id="sending-account" class="text-base font-medium text-gray-900 dark:text-gray-100">{{ __('Microsoft 365 Sending Account') }}</h3>
                 <p>
                     {{ __('This is a separate, unrelated setting: a Microsoft 365 account used only to send outbound mail from this application itself — currently alert notification emails (see Alert Rules & Events). It does not read or ingest anything; it is the opposite direction of the Microsoft 365 Mailboxes above.') }}

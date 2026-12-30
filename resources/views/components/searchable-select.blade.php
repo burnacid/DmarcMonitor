@@ -103,7 +103,7 @@
         x-on:keydown.down.prevent="show()"
         aria-haspopup="listbox"
         x-bind:aria-expanded="open"
-        class="flex w-full min-w-[12rem] items-center justify-between gap-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-none rounded-md shadow-sm text-sm text-left pl-3 pr-2 py-2"
+        class="flex w-full min-w-48 items-center justify-between gap-2 border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 focus:outline-hidden rounded-md shadow-xs text-sm text-left pl-3 pr-2 py-2"
     >
         <span class="truncate" x-text="selectedLabel">{{ $placeholder }}</span>
         <svg class="h-4 w-4 shrink-0 text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
@@ -128,7 +128,7 @@
                 x-on:keydown.tab="close()"
                 placeholder="{{ __('Search…') }}"
                 autocomplete="off"
-                class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm py-1.5"
+                class="block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm py-1.5"
             >
         </div>
 

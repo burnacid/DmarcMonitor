@@ -84,18 +84,18 @@ new #[Layout('layouts.app')] class extends Component
 
 <div>
     <div class="space-y-6">
-        <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 text-sm text-gray-700 dark:text-gray-300">
+        <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 text-sm text-gray-700 dark:text-gray-300">
             <p>{{ __('This multi-tenant Microsoft Entra app registration powers "Connect with Microsoft" on the Mailboxes and Sending Account tabs. Register it once; every tenant can then be connected with a single admin sign-in.') }}</p>
             <ol class="mt-3 list-decimal list-inside space-y-2">
                 <li>{{ __('In the Microsoft Entra admin center, go to App registrations → New registration. Under Supported account types, choose "Accounts in any organizational directory (Multitenant)".') }}</li>
-                <li>{{ __('Under Redirect URI, choose platform "Web" and enter:') }} <code class="px-1 rounded bg-gray-100 dark:bg-gray-900 break-all">{{ $redirectUri }}</code></li>
+                <li>{{ __('Under Redirect URI, choose platform "Web" and enter:') }} <code class="px-1 rounded-sm bg-gray-100 dark:bg-gray-900 break-all">{{ $redirectUri }}</code></li>
                 <li>{{ __('Go to API permissions → Add a permission → Microsoft Graph → Application permissions, and add Mail.ReadWrite and Mail.Send (one app serves both collecting and sending).') }}</li>
                 <li>{{ __('Go to Certificates & secrets → New client secret, and copy the value immediately — it is only shown once.') }}</li>
                 <li>{{ __('Enter the Application (client) ID and the secret below.') }}</li>
             </ol>
         </div>
 
-        <form wire:submit="save" class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+        <form wire:submit="save" class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
             <div class="flex items-center justify-between gap-3">
                 <h3 class="text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('App registration') }}</h3>
                 @if ($registered)

@@ -11,11 +11,11 @@
         <legend class="block font-medium text-sm text-gray-700 dark:text-gray-300">{{ __('Authentication') }}</legend>
         <div class="mt-2 flex flex-wrap gap-x-6 gap-y-2">
             <label class="inline-flex items-center">
-                <input wire:model.live="use_shared_app" type="radio" value="1" id="{{ $idPrefix }}use_shared_app_yes" class="border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                <input wire:model.live="use_shared_app" type="radio" value="1" id="{{ $idPrefix }}use_shared_app_yes" class="border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                 <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Connect with Microsoft') }}</span>
             </label>
             <label class="inline-flex items-center">
-                <input wire:model.live="use_shared_app" type="radio" value="0" id="{{ $idPrefix }}use_shared_app_no" class="border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                <input wire:model.live="use_shared_app" type="radio" value="0" id="{{ $idPrefix }}use_shared_app_no" class="border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                 <span class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Own app registration') }}</span>
             </label>
         </div>

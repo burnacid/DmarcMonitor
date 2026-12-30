@@ -4,6 +4,15 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 
 ## [Unreleased]
 
+### Security
+
+- All PHP and JavaScript dependencies are updated, which fixes every known vulnerability that `composer audit` and `npm audit` reported (about 50 PHP advisories, among them in the Laravel framework, Symfony, Guzzle and league/commonmark, and 7 npm advisories, among them a critical one in Vite).
+
+### Changed
+
+- Upgraded to Livewire 4 (from 3) and Tailwind CSS 4 (from 3). Pages look and work the same. Tailwind now builds through its Vite plugin, so `tailwind.config.js` and `postcss.config.js` are gone; the theme lives in `resources/css/app.css`.
+- Also upgraded: laravel/passkeys 0.3, pragmarx/google2fa 9.1, the DMARC report parser 0.4 (more tolerant of unusual reports) and, for development, PHPUnit 13. Existing passkeys and two-factor codes keep working.
+
 ### Fixed
 
 - "New domain discovered" alerts didn't show on the wallboard, because the wallboard leaves out inactive domains and a newly discovered domain is always inactive. These alerts are now listed and counted there. Other alerts of inactive domains are still left out.

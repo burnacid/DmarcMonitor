@@ -229,7 +229,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
             @endif
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>
@@ -316,7 +316,7 @@ new #[Layout('layouts.app')] class extends Component
             @unless ($editingId)
                 <div class="mt-6">
                     <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                        <input wire:model.live="sendInvite" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model.live="sendInvite" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         {{ __('Send an invitation so the user can choose their own password') }}
                     </label>
                 </div>
@@ -332,7 +332,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-6">
                 <x-input-label for="role" :value="__('Role')" />
-                <select wire:model="role" id="role" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                <select wire:model="role" id="role" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs">
                     @foreach ($roles as $roleOption)
                         <option value="{{ $roleOption }}">{{ ucfirst($roleOption) }}</option>
                     @endforeach
@@ -342,7 +342,7 @@ new #[Layout('layouts.app')] class extends Component
 
             <div class="mt-6">
                 <label class="inline-flex items-center gap-2 text-sm text-gray-700 dark:text-gray-300">
-                    <input wire:model.live="all_organisations" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model.live="all_organisations" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     {{ __('Access to all organisations') }}
                 </label>
                 <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ __('Includes unassigned domains and organisations added later.') }}</p>
@@ -352,7 +352,7 @@ new #[Layout('layouts.app')] class extends Component
             @unless ($all_organisations)
                 <div class="mt-6">
                     <x-input-label for="organisation_ids" :value="__('Organisations')" />
-                    <select wire:model="organisation_ids" id="organisation_ids" multiple size="4" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm">
+                    <select wire:model="organisation_ids" id="organisation_ids" multiple size="4" class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs">
                         @foreach ($organisations as $organisation)
                             <option value="{{ $organisation->id }}">{{ $organisation->name }}</option>
                         @endforeach

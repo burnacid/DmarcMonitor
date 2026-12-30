@@ -245,7 +245,7 @@ new #[Layout('layouts.app')] class extends Component
 
         <div class="flex flex-wrap justify-end gap-3 mb-4">
             @if ($sharedAppConfigured)
-                <a href="{{ route('admin.microsoft365.connect', 'mailbox') }}" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition ease-in-out duration-150">{{ __('Connect with Microsoft') }}</a>
+                <a href="{{ route('admin.microsoft365.connect', 'mailbox') }}" class="inline-flex items-center px-4 py-2 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-md font-semibold text-xs text-gray-700 dark:text-gray-300 uppercase tracking-widest shadow-xs hover:bg-gray-50 dark:hover:bg-gray-700 focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 dark:focus:ring-offset-gray-800 transition ease-in-out duration-150">{{ __('Connect with Microsoft') }}</a>
             @endif
             <x-primary-button wire:click="create">{{ __('New Mailbox') }}</x-primary-button>
         </div>
@@ -267,12 +267,12 @@ new #[Layout('layouts.app')] class extends Component
         @endif
 
         @if ($testResult)
-            <div class="mb-4 rounded-md bg-white dark:bg-gray-800 shadow-sm p-4 text-sm {{ $testResultIsError ? 'text-red-700 dark:text-red-400' : 'text-green-700 dark:text-green-400' }}">
+            <div class="mb-4 rounded-md bg-white dark:bg-gray-800 shadow-xs p-4 text-sm {{ $testResultIsError ? 'text-red-700 dark:text-red-400' : 'text-green-700 dark:text-green-400' }}">
                 {{ $testResult }}
             </div>
         @endif
 
-        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+        <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
             <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                 <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                     <tr>
@@ -372,7 +372,7 @@ new #[Layout('layouts.app')] class extends Component
 
                 <div class="sm:col-span-2">
                     <x-input-label for="domain_ids" :value="__('Domains served by this mailbox')" />
-                    <select wire:model="domain_ids" id="domain_ids" multiple class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm" size="4">
+                    <select wire:model="domain_ids" id="domain_ids" multiple class="mt-1 block w-full border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs" size="4">
                         @foreach ($domains as $domain)
                             <option value="{{ $domain->id }}">{{ $domain->fqdn }}</option>
                         @endforeach
@@ -380,26 +380,26 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
 
                 <div class="flex items-center">
-                    <input wire:model="mark_as_read" id="mark_as_read" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="mark_as_read" id="mark_as_read" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     <label for="mark_as_read" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Mark processed messages as read') }}</label>
                 </div>
 
                 <div class="sm:col-span-2">
                     <div class="flex items-center">
-                        <input wire:model="include_read_messages" id="include_read_messages" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="include_read_messages" id="include_read_messages" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="include_read_messages" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Also fetch already-read messages') }}</label>
                     </div>
                     <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">{{ __('By default only unread messages are polled. Enable this to also pick up messages already marked as read (useful for a mailbox shared with other tools, or a first import).') }}</p>
                 </div>
 
                 <div class="flex items-center">
-                    <input wire:model="delete_after_processing" id="delete_after_processing" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="delete_after_processing" id="delete_after_processing" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     <label for="delete_after_processing" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Delete after processing') }}</label>
                 </div>
 
                 <div class="sm:col-span-2">
                     <div class="flex items-center">
-                        <input wire:model="delete_old_messages" id="delete_old_messages" type="checkbox" @disabled($retentionDays === null) class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                        <input wire:model="delete_old_messages" id="delete_old_messages" type="checkbox" @disabled($retentionDays === null) class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                         <label for="delete_old_messages" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Delete messages older than the retention period') }}</label>
                     </div>
                     <p class="mt-1 text-xs text-gray-400 dark:text-gray-500">
@@ -412,7 +412,7 @@ new #[Layout('layouts.app')] class extends Component
                 </div>
 
                 <div class="flex items-center">
-                    <input wire:model="is_active" id="is_active" type="checkbox" class="rounded border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-sm focus:ring-indigo-500">
+                    <input wire:model="is_active" id="is_active" type="checkbox" class="rounded-sm border-gray-300 dark:border-gray-600 dark:bg-gray-700 text-indigo-600 shadow-xs focus:ring-indigo-500">
                     <label for="is_active" class="ml-2 text-sm text-gray-700 dark:text-gray-300">{{ __('Active') }}</label>
                 </div>
             </div>

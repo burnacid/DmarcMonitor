@@ -18,6 +18,8 @@
         </include>
     </source>
     <php>
+        <!-- The suite runs in one process and outgrew PHP's default 128M (PDF and upload tests push it over). -->
+        <ini name="memory_limit" value="512M"/>
         <env name="APP_ENV" value="testing"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>

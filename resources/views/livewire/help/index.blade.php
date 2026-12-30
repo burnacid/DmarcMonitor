@@ -158,7 +158,7 @@ new #[Layout('layouts.app')] class extends Component
                 );
             },
         }">
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 space-y-4">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 space-y-4">
                 <p class="text-sm text-gray-600 dark:text-gray-300">
                     {{ __('This is a quick reference for how DmarcMonitor works: the concepts behind email authentication (DMARC, SPF, DKIM), how reports get into the system, and what each screen in this app does.') }}
                 </p>
@@ -171,13 +171,13 @@ new #[Layout('layouts.app')] class extends Component
                         type="text"
                         x-model="query"
                         placeholder="{{ __('Search help topics…') }}"
-                        class="w-full pl-9 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-sm text-sm"
+                        class="w-full pl-9 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-100 focus:border-indigo-500 focus:ring-indigo-500 rounded-md shadow-xs text-sm"
                     >
                 </div>
             </div>
 
             <template x-if="query.trim() !== ''">
-                <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+                <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                     <template x-if="results.length === 0">
                         <p class="text-sm text-gray-400 dark:text-gray-500">{{ __('No help topics match your search.') }}</p>
                     </template>
@@ -196,37 +196,37 @@ new #[Layout('layouts.app')] class extends Component
             </template>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" x-show="query.trim() === ''">
-                <a href="{{ route('help.organisations-and-domains') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.organisations-and-domains') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Organisations & Domains') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('How domains are grouped, added, and kept active.') }}</p>
                 </a>
 
-                <a href="{{ route('help.dns-authentication') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.dns-authentication') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('DMARC, SPF & DKIM') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('What each authentication mechanism does, and what the status badges mean.') }}</p>
                 </a>
 
-                <a href="{{ route('help.mail-ingestion') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.mail-ingestion') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Mail Ingestion') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('How report emails arrive: IMAP or Microsoft 365 mailboxes, local .eml/.msg files, or the SMTP listener.') }}</p>
                 </a>
 
-                <a href="{{ route('help.reports') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.reports') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Aggregate & Forensic Reports') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('What DMARC reports contain and where to find them.') }}</p>
                 </a>
 
-                <a href="{{ route('help.alerts') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.alerts') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Alert Rules & Events') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('How to get notified when something needs attention.') }}</p>
                 </a>
 
-                <a href="{{ route('help.dashboard') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.dashboard') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Dashboard') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('Reading the metrics, trends, and filters.') }}</p>
                 </a>
 
-                <a href="{{ route('help.users-and-roles') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
+                <a href="{{ route('help.users-and-roles') }}" wire:navigate class="block bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6 hover:ring-2 hover:ring-indigo-500 transition">
                     <h3 class="font-medium text-gray-900 dark:text-gray-100">{{ __('Users & Roles') }}</h3>
                     <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">{{ __('What admins and editors can each do.') }}</p>
                 </a>

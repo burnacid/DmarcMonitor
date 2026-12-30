@@ -119,7 +119,7 @@ new #[Layout('layouts.app')] class extends Component
                     <x-text-input wire:model.live="to" id="to" type="date" class="mt-1 block text-sm" />
                 </div>
 
-                <div class="flex-1 min-w-[12rem]">
+                <div class="flex-1 min-w-48">
                     <x-input-label for="search" :value="__('Search (subject or header-from)')" />
                     <x-text-input wire:model.live.debounce.400ms="search" id="search" type="text" class="mt-1 block w-full text-sm" />
                 </div>
@@ -129,7 +129,7 @@ new #[Layout('layouts.app')] class extends Component
                 @endif
             </div>
 
-            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-sm sm:rounded-lg">
+            <div class="bg-white dark:bg-gray-800 overflow-x-auto shadow-xs sm:rounded-lg">
                 <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700 max-md:block">
                     <thead class="bg-gray-50 dark:bg-gray-700 max-md:hidden">
                         <tr>

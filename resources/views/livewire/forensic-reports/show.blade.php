@@ -29,7 +29,7 @@ new #[Layout('layouts.app')] class extends Component
         <div class="max-w-[100rem] mx-auto sm:px-6 lg:px-8 space-y-6">
             <a href="{{ route('forensic-reports.index') }}" wire:navigate class="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">&larr; {{ __('Back to forensic reports') }}</a>
 
-            <div class="bg-white dark:bg-gray-800 shadow-sm sm:rounded-lg p-6">
+            <div class="bg-white dark:bg-gray-800 shadow-xs sm:rounded-lg p-6">
                 <dl class="grid grid-cols-1 sm:grid-cols-3 gap-x-6 gap-y-4 text-sm">
                     <div>
                         <dt class="text-gray-500 dark:text-gray-400">{{ __('Domain') }}</dt>
