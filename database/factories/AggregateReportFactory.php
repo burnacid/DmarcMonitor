@@ -18,7 +18,8 @@ class AggregateReportFactory extends Factory
      */
     public function definition(): array
     {
-        $begin = $this->faker->dateTimeBetween('-30 days', 'now');
+        // Stays inside the dashboard's default 30-day window, which starts at midnight 29 days ago.
+        $begin = $this->faker->dateTimeBetween('-28 days', 'now');
 
         return [
             'domain_id' => Domain::factory(),
