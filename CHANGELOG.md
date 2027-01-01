@@ -4,6 +4,10 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 
 ## [Unreleased]
 
+### Fixed
+
+- Adding a passkey on the profile page seemed to do nothing when the password had to be confirmed first: after confirming, the profile page came back with an empty name and a disabled "Add passkey" button. The name is now kept and the passkey registration carries on by itself after the password is confirmed.
+
 ### Security
 
 - Updated two PHP packages with newly published vulnerabilities: `spomky-labs/cbor-php` (3.5.2) and `php-standard-library/php-standard-library` (6.5.0). Nothing changes in how the app looks or works.
