@@ -70,10 +70,10 @@ new class extends Component
                 sessionStorage.removeItem('passkey-pending-name');
                 if (pendingName && this.supported) {
                     this.name = pendingName;
-                    this.$nextTick(() => this.register());
+                    this.$nextTick(() => this.register(true));
                 }
             },
-            async register() {
+            async register(resumed = false) {
                 this.error = null;
                 this.loading = true;
                 try {
@@ -82,6 +82,11 @@ new class extends Component
                     $wire.$refresh();
                 } catch (e) {
                     if (e?.message === 'Password confirmation required.') {
+                        // Still not confirmed: redirecting again would lock the user out of this page.
+                        if (resumed) {
+                            return;
+                        }
+
                         sessionStorage.setItem('passkey-pending-name', this.name);
                         window.location.href = '{{ route('password.confirm') }}?redirect=' + encodeURIComponent(window.location.pathname);
                         return;
@@ -106,7 +111,7 @@ new class extends Component
                     <x-text-input x-model="name" id="passkey_name" type="text" placeholder="{{ __('e.g. MacBook Pro') }}" class="mt-1 block text-sm" />
                 </div>
 
-                <x-secondary-button type="button" x-on:click="register" x-bind:disabled="loading || !name">
+                <x-secondary-button type="button" x-on:click="register()" x-bind:disabled="loading || !name">
                     <span x-show="!loading">{{ __('Add passkey') }}</span>
                     <span x-show="loading" x-cloak>{{ __('Registering…') }}</span>
                 </x-secondary-button>

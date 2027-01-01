@@ -6,7 +6,7 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 
 ### Fixed
 
-- Adding a passkey on the profile page seemed to do nothing when the password had to be confirmed first: after confirming, the profile page came back with an empty name and a disabled "Add passkey" button. The name is now kept and the passkey registration carries on by itself after the password is confirmed.
+- Adding a passkey on the profile page seemed to do nothing when the password had to be confirmed first: after confirming, the profile page came back with an empty name and a disabled "Add passkey" button. The name is now kept and the passkey registration carries on by itself after the password is confirmed. If you leave the password page without confirming, the profile page opens normally with the name filled in.
 
 ### Security
 
