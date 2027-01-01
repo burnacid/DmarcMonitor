@@ -25,7 +25,7 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && composer dump-autoload --optimize --no-dev --no-interaction
 
 # Front-end assets. Tailwind scans the framework's pagination views, hence vendor/.
-FROM node:22-slim AS assets
+FROM node:26-slim AS assets
 
 WORKDIR /app
 
