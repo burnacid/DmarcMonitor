@@ -2,6 +2,12 @@
 
 All notable changes to DMARC Monitor are listed here. Versions follow the [VERSION](VERSION) file and the Docker image tags.
 
+## [Unreleased]
+
+### Security
+
+- Updated two PHP packages with newly published vulnerabilities: `spomky-labs/cbor-php` (3.5.2) and `php-standard-library/php-standard-library` (6.5.0). Nothing changes in how the app looks or works.
+
 ## [1.10.1]
 
 ### Security
