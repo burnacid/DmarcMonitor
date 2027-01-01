@@ -55,7 +55,7 @@
     },
     {
       "description": "PHP follows the servers, so change it by hand.",
-      "matchPackageNames": [
+      "matchDepNames": [
         "php",
         "dunglas/frankenphp"
       ],
