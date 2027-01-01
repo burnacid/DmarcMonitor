@@ -116,6 +116,30 @@ class ProfileTest extends TestCase
             ->assertSee($passkey->name);
     }
 
+    public function test_passkey_registration_resumes_after_password_confirmation(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        Volt::test('profile.manage-passkeys')
+            ->assertSeeHtml("sessionStorage.setItem('passkey-pending-name', this.name);")
+            ->assertSeeHtml("sessionStorage.getItem('passkey-pending-name');")
+            ->assertSeeHtml('this.$nextTick(() => this.register(true));');
+    }
+
+    public function test_resumed_passkey_registration_does_not_redirect_to_password_confirmation_again(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $html = Volt::test('profile.manage-passkeys')
+            ->assertSeeHtml('x-on:click="register()"')
+            ->html();
+
+        $this->assertMatchesRegularExpression(
+            '/if \(resumed\) \{\s*return;\s*\}\s*sessionStorage\.setItem/',
+            $html,
+        );
+    }
+
     public function test_user_can_delete_their_own_passkey(): void
     {
         $user = User::factory()->create();
