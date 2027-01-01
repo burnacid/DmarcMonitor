@@ -4,6 +4,10 @@ All notable changes to DMARC Monitor are listed here. Versions follow the [VERSI
 
 ## [Unreleased]
 
+### Changed
+
+- The Docker image and CI now build the front-end assets with Node.js 26 (was 22). Node.js is only used for building, so nothing changes in the running app.
+
 ### Fixed
 
 - Adding a passkey on the profile page seemed to do nothing when the password had to be confirmed first: after confirming, the profile page came back with an empty name and a disabled "Add passkey" button. The name is now kept and the passkey registration carries on by itself after the password is confirmed.
